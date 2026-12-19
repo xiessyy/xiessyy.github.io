@@ -13,8 +13,8 @@
 <meta name="color-scheme" content="dark light">
 <meta name="robots" content="{% if page.noindex %}noindex,follow{% else %}index,follow{% endif %}">
 <link rel="canonical" href="{{ canonical_url }}">
-<link rel="icon" type="image/svg+xml" href="{{ '/favicon.svg' | relative_url }}">
-<link rel="alternate icon" href="{{ '/favicon.ico' | relative_url }}">
+<link rel="icon" type="image/svg+xml" href="{{ '/favicon.svg' | relative_url }}?v=3">
+<link rel="icon" href="{{ '/favicon.ico' | relative_url }}?v=3" sizes="16x16" type="image/x-icon">
 <link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }}" href="{{ '/feed.xml' | absolute_url }}">
 <meta property="og:site_name" content="{{ site.title | escape }}">
 <meta property="og:locale" content="zh_CN">
@@ -53,10 +53,9 @@
   <div class="shell header-inner">
     <a class="brand" href="{{ '/' | relative_url }}" aria-label="XIESSYY，返回首页">
       <svg class="brand-symbol" viewBox="0 0 48 48" role="img" aria-hidden="true" focusable="false">
-        <rect class="brand-symbol-bg" x="1" y="1" width="46" height="46" rx="10"/>
-        <path class="brand-symbol-cut" d="M10 9h10l18 23v7H28L10 16z"/>
-        <path class="brand-symbol-core" d="M36 9h3v10L19 39H9v-8z"/>
-        <path class="brand-symbol-flash" d="M29 9h8l-7 9-5-6z"/>
+        <rect class="brand-symbol-bg" x="1" y="1" width="46" height="46" rx="11"/>
+        <path class="brand-symbol-ribbon" d="M8 9h8l24 30h-8L8 9Zm24 0h8L16 39H8L32 9Z"/>
+        <path class="brand-symbol-accent" d="M34 5h7v7h-7z"/>
       </svg>
       <span class="brand-wordmark"><strong>XIESSYY</strong><small>INDEPENDENT LOG<span> / 01</span></small></span>
     </a>

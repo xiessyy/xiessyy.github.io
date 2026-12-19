@@ -1,0 +1,23 @@
+name: Build Jekyll site
+
+on:
+  push:
+    branches: [main, "improve/**"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+      - name: Install Jekyll
+        run: gem install jekyll --no-document
+      - name: Build site
+        run: jekyll build

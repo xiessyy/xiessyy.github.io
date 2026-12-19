@@ -41,12 +41,17 @@ description: 按主分类、子分类和标签逐层探索 XIESSYY 的技术笔�
     </div>
     <div class="library-controls">
       <label class="library-search"><span aria-hidden="true">⌕</span><input type="search" placeholder="搜索标题、摘要或标签…" aria-label="搜索内容中心" data-library-search></label>
-      <button type="button" class="filter-chip is-active" data-subtopic-filter="all" aria-pressed="true">全部子分类</button>
-      {% for category in site.data.categories %}
-        {% for child in category.children %}
-        <button type="button" class="filter-chip" data-subtopic-filter="{{ child.slug }}" aria-pressed="false">{{ child.name }}</button>
+      <div class="library-subtopic-groups">
+        {% for category in site.data.categories %}
+        <div class="library-subtopic-group" data-subtopic-group="{{ category.slug }}" hidden>
+          <span class="subtopic-label">细分主题</span>
+          <button type="button" class="filter-chip is-active" data-subtopic-filter="all" aria-pressed="true">全部</button>
+          {% for child in category.children %}
+          <button type="button" class="filter-chip" data-subtopic-filter="{{ child.slug }}" aria-pressed="false">{{ child.name }}</button>
+          {% endfor %}
+        </div>
         {% endfor %}
-      {% endfor %}
+      </div>
     </div>
     <div class="library-topic-list">
       {% for category in site.data.categories %}

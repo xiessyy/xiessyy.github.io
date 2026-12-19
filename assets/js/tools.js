@@ -242,58 +242,39 @@
 
   const grid=$("tools-grid");
   if(grid){
-    const cards=[...grid.querySelectorAll("[data-tool-id]")],search=$("tools-search"),empty=$("tools-empty"),count=$("tools-result-count"),favoriteCount=$("tools-favorite-count");
-    const knownIDs=new Set(cards.map(card=>card.dataset.toolId));
-    let favorites=safeRead("xiessyy-tool-favorites").filter(id=>knownIDs.has(id));
-    let recent=safeRead("xiessyy-tool-recent").filter(id=>knownIDs.has(id));
+    const toolbar=document.querySelector(".tools-toolbar"),cards=[...grid.querySelectorAll(".tool-directory-card[data-tool-id]")];
+    const search=$("tools-search"),empty=$("tools-empty"),count=$("tools-result-count"),favoriteCount=$("tools-favorite-count");
+    const aliases={regex:"regex-tester","regex-tester":"regex",color:"color-converter","color-converter":"color",markdown:"markdown-preview","markdown-preview":"markdown"};
+    const canonical=id=>aliases[id]||id,known=new Set(cards.map(c=>c.dataset.toolId));
+    let favorites=[...new Set(safeRead("xiessyy-tool-favorites").map(canonical).filter(id=>known.has(id)))];
+    let recent=[...new Set(safeRead("xiessyy-tool-recent").map(canonical).filter(id=>known.has(id)))];
     let view="all",category="all";
     const render=()=>{
-      const query=(search?.value||"").trim().toLocaleLowerCase();let visible=0;
+      const q=(search?.value||"").trim().toLocaleLowerCase();let shown=0;
       cards.forEach(card=>{
-        const id=card.dataset.toolId,haystack=(card.innerText+" "+(card.dataset.toolKeywords||"")).toLocaleLowerCase();
-        const show=(!query||haystack.includes(query))&&(category==="all"||category===card.dataset.toolCategory)
-          &&(view!=="favorites"||favorites.includes(id))&&(view!=="recent"||recent.includes(id));
-        card.hidden=!show;if(show)visible++;
-        const button=card.querySelector(".tool-favorite");
-        if(button){const saved=favorites.includes(id);button.textContent=saved?"★":"☆";button.setAttribute("aria-pressed",String(saved));button.setAttribute("aria-label",saved?"取消收藏":"收藏工具");}
+        const id=card.dataset.toolId,hay=(card.innerText+" "+(card.dataset.toolKeywords||"")).toLocaleLowerCase();
+        const visible=(!q||hay.includes(q))&&(category==="all"||category===card.dataset.toolCategory)&&(view!=="favorites"||favorites.includes(id))&&(view!=="recent"||recent.includes(id));
+        card.hidden=!visible;if(visible)shown++;
+        const fav=card.querySelector(".tool-favorite");if(fav){const on=favorites.includes(id);fav.textContent=on?"★":"☆";fav.setAttribute("aria-pressed",String(on));fav.setAttribute("aria-label",on?"取消收藏":"收藏工具");}
       });
-      if(empty)empty.hidden=visible>0;
-      if(count)count.textContent="显示 "+visible+" / "+cards.length+" 个工具";
-      if(favoriteCount)favoriteCount.textContent=favorites.length;
+      if(empty)empty.hidden=shown!==0;if(count)count.textContent="显示 "+shown+" / "+cards.length+" 个工具";if(favoriteCount)favoriteCount.textContent=String(favorites.length);
     };
-    cards.forEach(card=>{
-      const id=card.dataset.toolId,button=document.createElement("button");
-      button.type="button";button.className="tool-favorite";button.setAttribute("aria-pressed",String(favorites.includes(id)));
-      button.setAttribute("aria-label",favorites.includes(id)?"取消收藏":"收藏工具");
-      button.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();favorites=favorites.includes(id)?favorites.filter(item=>item!==id):[id,...favorites];safeWrite("xiessyy-tool-favorites",favorites);render();});
-      card.insertBefore(button,card.firstChild);
-      card.addEventListener("click",event=>{if(!event.target.closest(".tool-favorite"))rememberTool(id);});
-      card.addEventListener("keydown",()=>rememberTool(id));
+    toolbar?.addEventListener("click",event=>{
+      const v=event.target.closest("button[data-tool-view]");
+      if(v&&toolbar.contains(v)){event.preventDefault();view=v.dataset.toolView;toolbar.querySelectorAll("button[data-tool-view]").forEach(b=>b.setAttribute("aria-pressed",String(b===v)));render();return;}
+      const c=event.target.closest(".tools-filters button[data-tool-category]");
+      if(c&&toolbar.contains(c)){event.preventDefault();category=c.dataset.toolCategory;toolbar.querySelectorAll(".tools-filters button[data-tool-category]").forEach(b=>b.setAttribute("aria-pressed",String(b===c)));render();return;}
+      const k=event.target.closest("button[data-tool-keyword]");
+      if(k&&toolbar.contains(k)&&search){search.value=k.dataset.toolKeyword;render();search.focus();}
     });
-    document.querySelectorAll("[data-tool-view]").forEach(button=>button.addEventListener("click",()=>{
-      view=button.dataset.toolView;
-      document.querySelectorAll("[data-tool-view]").forEach(item=>item.setAttribute("aria-pressed",String(item===button)));
-      render();
-    }));
-    document.querySelectorAll(".tools-filters [data-tool-category]").forEach(button=>button.addEventListener("click",()=>{
-      category=button.dataset.toolCategory;
-      document.querySelectorAll(".tools-filters [data-tool-category]").forEach(item=>item.setAttribute("aria-pressed",String(item===button)));
-      render();
-    }));
-    if(search)search.addEventListener("input",render);
-    document.querySelectorAll("[data-tool-keyword]").forEach(button=>button.addEventListener("click",()=>{
-      if(search){search.value=button.dataset.toolKeyword;render();search.focus();}
-    }));
-    bind("tools-reset","click",()=>{
-      if(search)search.value="";view="all";category="all";
-      document.querySelectorAll("[data-tool-view]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.toolView==="all")));
-      document.querySelectorAll(".tools-filters [data-tool-category]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.toolCategory==="all")));
-      render();
+    toolbar?.addEventListener("input",event=>{if(event.target===search)render();});
+    grid.addEventListener("click",event=>{
+      const fav=event.target.closest("button.tool-favorite");
+      if(fav&&grid.contains(fav)){event.preventDefault();event.stopPropagation();const card=fav.closest(".tool-directory-card[data-tool-id]");if(!card)return;const id=card.dataset.toolId;favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[id,...favorites];safeWrite("xiessyy-tool-favorites",favorites);render();return;}
+      const card=event.target.closest(".tool-directory-card[data-tool-id]");if(card&&!event.target.closest("a,button")){const id=card.dataset.toolId;recent=[id,...recent.filter(x=>x!==id)].slice(0,8);safeWrite("xiessyy-tool-recent",recent);}
     });
-    document.addEventListener("keydown",event=>{
-      const active=document.activeElement,typing=active&&(active.matches("input,textarea,select")||active.isContentEditable);
-      if(event.key==="/"&&!typing&&!event.ctrlKey&&!event.metaKey&&!event.altKey){event.preventDefault();search?.focus();}
-    });
+    bind("tools-reset","click",()=>{if(search)search.value="";view="all";category="all";toolbar?.querySelectorAll("button[data-tool-view]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.toolView==="all")));toolbar?.querySelectorAll(".tools-filters button[data-tool-category]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.toolCategory==="all")));render();});
+    document.addEventListener("keydown",event=>{const a=document.activeElement,typing=a&&(a.matches("input,textarea,select")||a.isContentEditable);if(event.key==="/"&&!typing&&!event.ctrlKey&&!event.metaKey&&!event.altKey){event.preventDefault();search?.focus();}});
     render();
   }
 })();

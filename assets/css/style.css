@@ -1810,3 +1810,52 @@ body.mimic-site{
   .mimic-site .tool-favorite{right:58px;top:14px;width:35px;height:35px}
   .mimic-site .tool-favorite::after{display:none}
 }
+
+
+/* Article-first library: posts are the page's primary content, taxonomy stays compact. */
+.mimic-site .article-first-library .library-hero{padding:22px 0 18px}
+.mimic-site .article-first-library .library-hero .eyebrow{margin-bottom:8px}
+.mimic-site .article-first-library .library-hero h1{margin:0;font-size:clamp(38px,5vw,58px)}
+.mimic-site .article-first-library .library-hero .page-lead{margin:8px 0 0;max-width:650px}
+.mimic-site .article-first-library .library-results{padding-top:0;border-top:0}
+.mimic-site .article-first-library .article-toolbar{display:flex;align-items:center;gap:16px;margin:18px 0 12px}
+.mimic-site .article-first-library .article-toolbar .library-search{flex:1 1 auto;min-width:180px;margin:0;min-height:48px;border:1px solid rgba(255,255,255,.68);border-radius:18px;background:rgba(255,255,255,.48);box-shadow:var(--neu-in);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.mimic-site .article-first-library .article-category-nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px;padding:2px 0}
+.mimic-site .article-first-library .article-category-label{margin-right:4px;color:var(--muted);font-size:12px;font-weight:650}
+.mimic-site .article-first-library .article-category-chip,.mimic-site .article-first-library .article-category-reset{min-height:34px;padding:6px 14px;border:1px solid rgba(255,255,255,.68);border-radius:999px;background:rgba(255,255,255,.46);box-shadow:var(--neu-out-sm);color:var(--muted);font-size:12px;cursor:pointer;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:transform .18s,background .18s,color .18s,box-shadow .18s}
+.mimic-site .article-first-library .article-category-chip:hover,.mimic-site .article-first-library .article-category-reset:hover{transform:translateY(-1px);color:var(--accent)}
+.mimic-site .article-first-library .article-category-chip[aria-pressed="true"]{color:#fff;border-color:transparent;background:var(--gradient-action);box-shadow:0 5px 16px rgba(140,128,190,.2)}
+.mimic-site .article-first-library .article-category-reset{margin-left:auto;background:rgba(255,255,255,.28);box-shadow:none}
+.mimic-site .article-first-library .library-subtopic-groups{margin:0 0 18px}
+.mimic-site .article-first-library .library-subtopic-group{width:100%;padding:10px 12px;border:1px solid rgba(255,255,255,.55);border-radius:16px;background:rgba(255,255,255,.30);box-shadow:var(--neu-in);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.mimic-site .article-first-library .filter-chip{border-radius:999px}
+.mimic-site .article-first-library .library-topic-list{display:block}
+.mimic-site .article-first-library .topic-group{margin:0 0 26px}
+.mimic-site .article-first-library .topic-group-heading{align-items:center;padding:0 2px 10px;border-bottom:0}
+.mimic-site .article-first-library .topic-group-heading h2{margin:0;font-size:20px;letter-spacing:-.035em}
+.mimic-site .article-first-library .topic-group-heading .eyebrow{margin:0 0 3px;font-size:9px}
+.mimic-site .article-first-library .topic-group-heading>span{font-size:11px}
+.mimic-site .article-first-library .writing-list{overflow:hidden;border:1px solid rgba(255,255,255,.62);border-radius:22px;background:rgba(255,255,255,.38);box-shadow:var(--neu-out-sm);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.mimic-site .article-first-library .article-post-row{grid-template-columns:94px minmax(0,1fr) 20px;gap:16px;padding:18px 20px;border-bottom:1px solid rgba(150,155,180,.16)}
+.mimic-site .article-first-library .article-post-row:last-child{border-bottom:0}
+.mimic-site .article-first-library .article-post-row:hover{background:rgba(255,255,255,.34)}
+.mimic-site .article-first-library .article-post-row .writing-info>a{font-size:17px;font-weight:700}
+.mimic-site .article-first-library .article-post-row .writing-info p{max-width:850px;margin-top:5px;font-size:13px;line-height:1.75}
+.mimic-site .article-first-library .post-taxonomy span,.mimic-site .article-first-library .post-taxonomy i{border-radius:999px;padding:3px 9px;background:rgba(255,255,255,.34)}
+:root[data-theme="dark"] .mimic-site .article-first-library .article-category-chip,:root[data-theme="dark"] .mimic-site .article-first-library .article-category-reset{color:#cbd4e7;border-color:rgba(205,215,240,.14);background:rgba(40,48,67,.72);box-shadow:4px 5px 12px rgba(8,12,22,.26),-3px -3px 10px rgba(80,91,119,.12)}
+:root[data-theme="dark"] .mimic-site .article-first-library .article-category-chip[aria-pressed="true"]{color:#fff;background:var(--gradient-action)}
+:root[data-theme="dark"] .mimic-site .article-first-library .article-toolbar .library-search,:root[data-theme="dark"] .mimic-site .article-first-library .library-subtopic-group,:root[data-theme="dark"] .mimic-site .article-first-library .writing-list{border-color:rgba(195,207,235,.13);background:rgba(31,39,56,.72)}
+:root[data-theme="dark"] .mimic-site .article-first-library .article-post-row:hover{background:rgba(255,255,255,.045)}
+:root[data-theme="dark"] .mimic-site .article-first-library .post-taxonomy span,:root[data-theme="dark"] .mimic-site .article-first-library .post-taxonomy i{background:rgba(255,255,255,.04)}
+@media(max-width:640px){
+ .mimic-site .article-first-library .article-toolbar{align-items:stretch;flex-direction:column;gap:8px}
+ .mimic-site .article-first-library .article-toolbar .library-count{padding-left:4px}
+ .mimic-site .article-first-library .article-category-nav{gap:6px}
+ .mimic-site .article-first-library .article-category-chip{padding-inline:11px;font-size:11px}
+ .mimic-site .article-first-library .topic-group-heading{align-items:flex-start}
+ .mimic-site .article-first-library .topic-group-heading>span{display:none}
+ .mimic-site .article-first-library .article-post-row{grid-template-columns:1fr 18px;gap:5px 12px;padding:15px}
+ .mimic-site .article-first-library .article-post-row>time{grid-column:1/-1}
+ .mimic-site .article-first-library .article-post-row .writing-info{grid-column:1}
+ .mimic-site .article-first-library .article-post-row .writing-arrow{grid-column:2;grid-row:2}
+}

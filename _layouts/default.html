@@ -64,6 +64,7 @@
       <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>首页</a>
       <a href="{{ '/archive/' | relative_url }}"{% if page.url contains '/archive' %} aria-current="page"{% endif %}>文章</a>
       <a href="{{ '/projects/' | relative_url }}"{% if page.url contains '/projects' %} aria-current="page"{% endif %}>项目</a>
+      <a href="{{ '/tools/' | relative_url }}"{% if page.url contains '/tools' %} aria-current="page"{% endif %}>工具</a>
       <a href="{{ '/playground/' | relative_url }}"{% if page.url contains '/playground' %} aria-current="page"{% endif %}>玩玩</a>
       <a href="{{ '/about/' | relative_url }}"{% if page.url contains '/about' %} aria-current="page"{% endif %}>关于</a>
       <a class="nav-search" href="{{ '/search/' | relative_url }}" aria-label="站内搜索">⌕</a>

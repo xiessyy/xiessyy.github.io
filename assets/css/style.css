@@ -1563,3 +1563,6 @@ body.mimic-site{
   .mimic-site .markdown-workspace{grid-template-columns:minmax(0,1fr)}
   .mimic-site .tool-detail-layout{width:100%}
 }
+
+/* Preserve the compact native colour picker beside the HEX/RGB text field. */
+.mimic-site .tool-detail-card .color-input-row input[type="color"]{width:48px;max-width:48px;flex:0 0 48px;height:42px;padding:3px}

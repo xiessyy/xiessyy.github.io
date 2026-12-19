@@ -139,10 +139,14 @@
     function generatePalette() {
       swatches.forEach((swatch) => {
         const color = randomColor();
-        swatch.style.backgroundColor = color;
+        // Inline !important prevents the site's neumorphic surface rules from masking the swatch.
+        swatch.style.setProperty("background-color", color, "important");
+        swatch.style.setProperty("background-image", "none", "important");
         $("span", swatch).textContent = color;
       });
     }
+    // Populate visible colors immediately; don't leave the initial neutral placeholders.
+    generatePalette();
     $("#palette-generate")?.addEventListener("click", generatePalette);
     swatches.forEach((swatch) => {
       const copy = async () => {

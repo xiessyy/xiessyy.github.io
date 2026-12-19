@@ -407,3 +407,18 @@ button, input { font: inherit; }
   .folio-sticker { animation: none; }
   .site-context-menu { animation: none; }
 }
+
+
+/* Explicit theme choices made from the quick menu */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #101318; --bg-raised: #171c23; --bg-soft: #1d232c;
+  --ink: #edf0e9; --muted: #a0a9b2; --faint: #68737e; --line: #2a323c;
+  --accent: #d5f36a; --accent-dim: #a8c94a; --pop: #ff765f; --pop-blue: #9fc6ff;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f3f4ef; --bg-raised: #ffffff; --bg-soft: #e9ece5;
+  --ink: #151a1c; --muted: #59636a; --faint: #879198; --line: #d8ddd5;
+  --accent: #557c20; --accent-dim: #6f913b; --pop: #e65d45; --pop-blue: #426fb2;
+}

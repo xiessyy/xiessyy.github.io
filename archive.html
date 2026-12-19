@@ -2,65 +2,106 @@
 layout: default
 title: 内容中心
 permalink: /archive/
-description: 按主题和时间浏览 XIESSYY 的技术笔记、项目记录与灵感收藏。
+description: 按主分类、子分类和标签逐层探索 XIESSYY 的技术笔记、项目记录与灵感收藏。
 ---
-<section class="page-intro">
-  <p class="eyebrow">THE KNOWLEDGE INDEX <span class="eyebrow-sep">/</span> LIBRARY</p>
-  <h1>内容中心<span class="heading-period">.</span></h1>
-  <p class="page-lead">不只按时间翻找。按你感兴趣的主题进入，再慢慢探索相关记录。</p>
-  <div class="library-shortcuts">
-    <a href="{{ '/search/' | relative_url }}">⌕ 搜索全部文章</a>
-    <a href="{{ '/tools/' | relative_url }}">⌘ 打开工具箱</a>
-  </div>
-</section>
-<section class="library-section" aria-labelledby="topics-title">
-  <div class="section-heading"><div><p class="eyebrow">01 / TOPICS</p><h2 id="topics-title">按主题探索<span class="heading-period">.</span></h2></div></div>
-  {% assign category_groups = site.posts | map: "categories" | join: "," | split: "," | uniq | sort %}
-  <div class="topic-grid">
-    {% for category in category_groups %}
-      {% assign category_name = category | strip %}
-      {% if category_name != "" %}
-      {% assign category_posts = site.posts | where_exp: "post", "post.categories contains category_name" %}
-      <a class="topic-card" href="#topic-{{ category_name | slugify }}">
-        <span class="topic-count">{{ category_posts.size | prepend: "00" | slice: -2, 2 }} NOTES</span>
-        <strong>{{ category_name | escape }}</strong>
-        <span>浏览相关记录 ↗</span>
-      </a>
-      {% endif %}
-    {% endfor %}
-    <a class="topic-card topic-card-all" href="#timeline"><span class="topic-count">FULL INDEX</span><strong>全部文章</strong><span>按时间浏览 ↘</span></a>
-  </div>
-</section>
-<section class="library-section" aria-labelledby="topic-posts-title">
-  <div class="section-heading"><div><p class="eyebrow">02 / BROWSE BY TOPIC</p><h2 id="topic-posts-title">主题索引<span class="heading-period">.</span></h2></div></div>
-  {% for category in category_groups %}
-    {% assign category_name = category | strip %}
-    {% if category_name != "" %}
-    {% assign category_posts = site.posts | where_exp: "post", "post.categories contains category_name" %}
-    <div class="topic-group" id="topic-{{ category_name | slugify }}">
-      <div class="topic-group-heading"><h3>{{ category_name | escape }}</h3><span>{{ category_posts.size }} 篇记录</span></div>
-      <div class="writing-list">
-        {% for post in category_posts %}
-        <article class="writing-row">
-          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
-          <div class="writing-info"><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>{% if post.description %}<p>{{ post.description | escape | truncate: 110 }}</p>{% elsif post.excerpt %}<p>{{ post.excerpt | strip_html | normalize_whitespace | truncate: 110 }}</p>{% endif %}</div>
-          <span class="writing-arrow">↗</span>
-        </article>
-        {% endfor %}
-      </div>
+<div class="library-page" data-library>
+  <section class="page-intro library-hero">
+    <p class="eyebrow">THE KNOWLEDGE INDEX <span class="eyebrow-sep">/</span> LIBRARY</p>
+    <h1>内容中心<span class="heading-period">.</span></h1>
+    <p class="page-lead">先找到感兴趣的领域，再深入具体主题。分类负责方向，标签负责细节。</p>
+    <div class="library-shortcuts">
+      <a href="{{ '/search/' | relative_url }}">⌕ 全站搜索</a>
+      <a href="{{ '/tools/' | relative_url }}">⌘ 打开工具箱</a>
+      <button type="button" data-reset-library>↺ 重置筛选</button>
     </div>
-    {% endif %}
-  {% endfor %}
-</section>
-<section class="library-section" id="timeline" aria-labelledby="timeline-title">
-  <div class="section-heading"><div><p class="eyebrow">03 / CHRONOLOGICAL</p><h2 id="timeline-title">时间线<span class="heading-period">.</span></h2></div></div>
-  {% assign year_groups = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
-  {% for year in year_groups %}
-  <div class="archive-year"><h3>{{ year.name }}</h3><ul class="archive-list">
-    {% for post in year.items %}
-    <li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%m.%d" }}</time><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>
+  </section>
+
+  <section class="library-section library-taxonomy" aria-labelledby="taxonomy-title">
+    <div class="section-heading">
+      <div><p class="eyebrow">01 / EXPLORE BY FIELD</p><h2 id="taxonomy-title">从领域开始<span class="heading-period">.</span></h2></div>
+      <span class="library-count">{{ site.posts.size }} 篇记录</span>
+    </div>
+    <div class="taxonomy-grid">
+      {% for category in site.data.categories %}
+      <button class="taxonomy-card" type="button" data-topic-card="{{ category.slug }}" aria-pressed="false">
+        <span class="taxonomy-card-top"><span>{{ forloop.index | prepend: '0' | slice: -2, 2 }} / {{ category.en }}</span><b>{{ category.icon }}</b></span>
+        <strong>{{ category.name }}</strong>
+        <span class="taxonomy-description">{{ category.description }}</span>
+        <span class="taxonomy-children">{% for child in category.children %}<i>{{ child.name }}</i>{% unless forloop.last %}<em>·</em>{% endunless %}{% endfor %}</span>
+        <span class="taxonomy-enter">探索这个领域 <b>↗</b></span>
+      </button>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="library-section library-results" data-topic-results aria-labelledby="results-title">
+    <div class="section-heading library-results-heading">
+      <div><p class="eyebrow">02 / NARROW IT DOWN</p><h2 id="results-title">深入主题<span class="heading-period">.</span></h2></div>
+      <span class="library-count" data-result-count>共 {{ site.posts.size }} 篇记录</span>
+    </div>
+    <div class="library-controls">
+      <label class="library-search"><span aria-hidden="true">⌕</span><input type="search" placeholder="搜索标题、摘要或标签…" aria-label="搜索内容中心" data-library-search></label>
+      <button type="button" class="filter-chip is-active" data-subtopic-filter="all" aria-pressed="true">全部子分类</button>
+      {% for category in site.data.categories %}
+        {% for child in category.children %}
+        <button type="button" class="filter-chip" data-subtopic-filter="{{ child.slug }}" aria-pressed="false">{{ child.name }}</button>
+        {% endfor %}
+      {% endfor %}
+    </div>
+    <div class="library-topic-list">
+      {% for category in site.data.categories %}
+      <section class="topic-group" id="topic-{{ category.slug }}" data-topic-group="{{ category.slug }}">
+        <header class="topic-group-heading">
+          <div><span class="eyebrow">{{ category.en }}</span><h3>{{ category.name }}</h3></div>
+          <span>{{ category.description }}</span>
+        </header>
+        <div class="writing-list">
+          {% for post in site.posts %}
+            {% assign belongs = false %}
+            {% assign subtopic_slug = 'uncategorized' %}
+            {% assign subtopic_name = '未细分' %}
+            {% if post.categories contains category.name %}{% assign belongs = true %}{% endif %}
+            {% if category.legacy and post.categories %}
+              {% for old_name in category.legacy %}
+                {% if post.categories contains old_name %}{% assign belongs = true %}{% endif %}
+              {% endfor %}
+            {% endif %}
+            {% for child in category.children %}
+              {% if post.categories contains child.name or post.subcategory == child.name or post.subcategory == child.slug %}
+                {% assign belongs = true %}{% assign subtopic_slug = child.slug %}{% assign subtopic_name = child.name %}
+              {% endif %}
+            {% endfor %}
+            {% if belongs %}
+              {% if subtopic_slug == 'uncategorized' and category.legacy %}{% assign subtopic_slug = 'journal' %}{% assign subtopic_name = '生活随笔' %}{% endif %}
+              <article class="writing-row library-post-row" data-post-row data-topic="{{ category.slug }}" data-subtopic="{{ subtopic_slug }}" data-search="{{ post.title | escape }} {{ post.description | default: post.excerpt | strip_html | normalize_whitespace | escape }} {{ post.tags | join: ' ' | escape }}">
+                <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+                <div class="writing-info">
+                  <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+                  <p>{% if post.description %}{{ post.description | escape | truncate: 120 }}{% elsif post.excerpt %}{{ post.excerpt | strip_html | normalize_whitespace | truncate: 120 }}{% endif %}</p>
+                  <div class="post-taxonomy"><span>{{ subtopic_name }}</span>{% for tag in post.tags %}<i>#{{ tag }}</i>{% endfor %}</div>
+                </div>
+                <span class="writing-arrow">↗</span>
+              </article>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </section>
+      {% endfor %}
+    </div>
+    <p class="library-empty" data-library-empty hidden>没有找到匹配内容。试试其他关键词或重置筛选。</p>
+  </section>
+
+  <section class="library-section library-timeline" id="timeline" aria-labelledby="timeline-title">
+    <div class="section-heading"><div><p class="eyebrow">03 / CHRONOLOGICAL</p><h2 id="timeline-title">按时间回看<span class="heading-period">.</span></h2></div></div>
+    {% assign year_groups = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+    {% for year in year_groups %}
+    <div class="archive-year"><h3>{{ year.name }}</h3><ul class="archive-list">
+      {% for post in year.items %}
+      <li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%m.%d" }}</time><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>
+      {% endfor %}
+    </ul></div>
     {% endfor %}
-  </ul></div>
-  {% endfor %}
-  {% if site.posts.size == 0 %}<p class="empty-state">第一篇记录正在路上。</p>{% endif %}
-</section>
+    {% if site.posts.size == 0 %}<p class="empty-state">第一篇记录正在路上。</p>{% endif %}
+  </section>
+</div>
+<script src="{{ '/assets/js/library.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}" defer></script>

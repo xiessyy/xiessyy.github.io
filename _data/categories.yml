@@ -1,0 +1,92 @@
+# 内容分类树：主分类负责归档，子分类负责细分，标签负责交叉检索。
+- name: 技术开发
+  slug: technology
+  en: TECH & DEVELOPMENT
+  description: 从代码、开发环境到开源项目，记录构建过程中的方法与经验。
+  icon: "</>"
+  children:
+    - name: 前端开发
+      slug: frontend
+    - name: 后端开发
+      slug: backend
+    - name: 编程语言
+      slug: languages
+    - name: 开发工具
+      slug: dev-tools
+    - name: 开源项目
+      slug: open-source
+- name: 网站建设
+  slug: web-building
+  en: WEB & SITE BUILDING
+  description: 域名、部署、主题、性能与网站维护的实践记录。
+  icon: "↗"
+  children:
+    - name: 建站教程
+      slug: tutorials
+    - name: 主题与模板
+      slug: themes
+    - name: 域名与 DNS
+      slug: domains
+    - name: 服务器与部署
+      slug: deployment
+    - name: 网站美化
+      slug: web-design
+- name: 软件与应用
+  slug: software
+  en: SOFTWARE & APPS
+  description: 值得尝试的软件、应用体验与效率工具。
+  icon: "⌘"
+  children:
+    - name: Windows
+      slug: windows
+    - name: Android
+      slug: android
+    - name: iOS
+      slug: ios
+    - name: 效率工具
+      slug: productivity
+    - name: 软件评测
+      slug: reviews
+- name: 数字生活
+  slug: digital-life
+  en: DIGITAL LIFE
+  description: 数码设备、网络体验、数字习惯与日常效率。
+  icon: "◉"
+  children:
+    - name: 数码设备
+      slug: devices
+    - name: 网络体验
+      slug: network
+    - name: 效率方法
+      slug: methods
+    - name: 资源分享
+      slug: resources
+- name: 设计与创意
+  slug: design
+  en: DESIGN & CREATIVE
+  description: 界面、视觉、素材与灵感实验。
+  icon: "✳"
+  children:
+    - name: UI / UX
+      slug: ui-ux
+    - name: 视觉设计
+      slug: visual
+    - name: 字体与素材
+      slug: assets
+    - name: 创意实验
+      slug: experiments
+- name: 随手记录
+  slug: notes
+  en: NOTES & JOURNAL
+  description: 学习、生活、折腾过程，以及值得留下来的小想法。
+  icon: "✎"
+  legacy: [随笔]
+  children:
+    - name: 学习笔记
+      slug: study
+    - name: 生活随笔
+      slug: journal
+    - name: 折腾记录
+      slug: tinkering
+    - name: 网站日志
+      slug: site-log

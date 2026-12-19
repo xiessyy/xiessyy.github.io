@@ -63,6 +63,14 @@
     <nav class="main-nav" aria-label="主导航">
       <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>首页</a>
       <a href="{{ '/archive/' | relative_url }}"{% if page.url contains '/archive' %} aria-current="page"{% endif %}>文章</a>
+      <details class="nav-category-menu">
+        <summary>分类 <span aria-hidden="true">⌄</span></summary>
+        <div class="nav-category-panel">
+          {% for category in site.data.categories %}
+          <a href="{{ '/archive/' | relative_url }}#topic-{{ category.slug }}"><strong>{{ category.name }}</strong><small>{{ category.en }}</small></a>
+          {% endfor %}
+        </div>
+      </details>
       <a href="{{ '/projects/' | relative_url }}"{% if page.url contains '/projects' %} aria-current="page"{% endif %}>项目</a>
       <a href="{{ '/tools/' | relative_url }}"{% if page.url contains '/tools' %} aria-current="page"{% endif %}>工具</a>
       <a href="{{ '/playground/' | relative_url }}"{% if page.url contains '/playground' %} aria-current="page"{% endif %}>玩玩</a>

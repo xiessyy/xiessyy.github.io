@@ -2,7 +2,9 @@
 layout: post
 title: "先把这件事做起来"
 date: 2026-10-17
-categories: 随笔
+categories: [随手记录]
+subcategory: 生活随笔
+tags: [Jekyll, 建站, 折腾记录]
 ---
 
 想做个博客想了挺久，一直没动手。理由很多：不知道用什么框架、怕做得难看、觉得还没准备好。

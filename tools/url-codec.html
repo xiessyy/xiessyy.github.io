@@ -1,0 +1,24 @@
+---
+layout: default
+title: URL 编解码
+permalink: /tools/url-codec/
+description: 编码或解码网址参数，处理中文、空格和特殊字符。
+---
+<section class="tool-detail-intro">
+  <a class="tool-back-link" href="{{ '/tools/' | relative_url }}">← 返回工具箱</a>
+  <p class="eyebrow"><span class="status-dot"></span> THE TOOL SHED <span class="eyebrow-sep">/</span> URL-CODEC</p>
+  <h1>URL 编解码<span class="heading-period">.</span></h1>
+  <p class="page-lead">编码或解码网址参数，处理中文、空格和特殊字符。</p>
+</section>
+<section class="tool-detail-layout" aria-label="URL 编解码">
+<article class="tool-card tool-detail-card" data-tool-id="url-codec" data-tool-category="web" data-tool-keywords="URL 编码 解码 链接 参数 网络">
+    <div class="tool-card-heading"><div><p class="eyebrow">03 / WEB</p><h2>URL 编解码</h2></div><span class="tool-symbol">↗</span></div>
+    <p class="tool-description">编码或解码网址参数，处理中文、空格和特殊字符。</p>
+    <label class="tool-label" for="url-input">输入内容</label>
+    <textarea id="url-input" class="tool-textarea" rows="5" placeholder="输入网址或参数文本……"></textarea>
+    <div class="tool-actions"><button class="tool-button tool-button-primary" id="url-encode" type="button">编码</button><button class="tool-button" id="url-decode" type="button">解码</button><button class="tool-button" id="url-copy" type="button">复制</button></div>
+    <p class="tool-feedback" id="url-status" role="status" aria-live="polite">使用 encodeURIComponent / decodeURIComponent。</p>
+  </article>
+</section>
+<section class="tools-note tool-detail-note"><p class="eyebrow">LOCAL-FIRST</p><h2>内容只在你的设备上处理。</h2><p>这个工具不调用本站后台，不会把输入内容发送给第三方。<a href="{{ '/tools/' | relative_url }}">返回工具箱，继续使用其他工具。</a></p></section>
+<script src="{{ '/assets/js/tools.js' | relative_url }}" defer></script>

@@ -1,0 +1,24 @@
+---
+layout: default
+title: 文本统计器
+permalink: /tools/text-stats/
+description: 统计字符、单词和行数，写简介、整理文案时顺手检查长度。
+---
+<section class="tool-detail-intro">
+  <a class="tool-back-link" href="{{ '/tools/' | relative_url }}">← 返回工具箱</a>
+  <p class="eyebrow"><span class="status-dot"></span> THE TOOL SHED <span class="eyebrow-sep">/</span> TEXT-STATS</p>
+  <h1>文本统计器<span class="heading-period">.</span></h1>
+  <p class="page-lead">统计字符、单词和行数，写简介、整理文案时顺手检查长度。</p>
+</section>
+<section class="tool-detail-layout" aria-label="文本统计器">
+<article class="tool-card tool-detail-card" data-tool-id="text-stats" data-tool-category="text" data-tool-keywords="文本统计器 字数 字符 行数 文案">
+    <div class="tool-card-heading"><div><p class="eyebrow">01 / TEXT</p><h2>文本统计器</h2></div><span class="tool-symbol">Aa</span></div>
+    <p class="tool-description">统计字符、单词和行数，写简介、整理文案时顺手检查长度。</p>
+    <label class="tool-label" for="text-input">输入或粘贴文本</label>
+    <textarea id="text-input" class="tool-textarea" rows="6" placeholder="把文字放在这里……"></textarea>
+    <div class="tool-stats" aria-live="polite"><span><b id="text-chars">0</b> 字符</span><span><b id="text-no-space">0</b> 不含空格</span><span><b id="text-words">0</b> 词</span><span><b id="text-lines">0</b> 行</span></div>
+    <button class="tool-button" type="button" id="text-clear">清空文本 ↺</button>
+  </article>
+</section>
+<section class="tools-note tool-detail-note"><p class="eyebrow">LOCAL-FIRST</p><h2>内容只在你的设备上处理。</h2><p>这个工具不调用本站后台，不会把输入内容发送给第三方。<a href="{{ '/tools/' | relative_url }}">返回工具箱，继续使用其他工具。</a></p></section>
+<script src="{{ '/assets/js/tools.js' | relative_url }}" defer></script>

@@ -2,7 +2,7 @@
 layout: default
 title: 工具箱
 permalink: /tools/
-description: 一组无需安装、在浏览器本地运行的轻量工具：文本统计、JSON 格式化、URL 编码和时间戳转换。
+description: 一组无需安装、在浏览器本地运行的轻量工具：文本统计、JSON、URL、时间戳、Base64、正则、颜色转换与 Markdown 预览。
 ---
 <section class="page-intro tools-intro">
   <p class="eyebrow"><span class="status-dot"></span> THE TOOL SHED <span class="eyebrow-sep">/</span> BROWSER UTILITIES</p>
@@ -13,18 +13,18 @@ description: 一组无需安装、在浏览器本地运行的轻量工具：文�
 <section class="tools-toolbar" aria-label="工具搜索与筛选">
   <label class="tools-search"><span aria-hidden="true">⌕</span><input id="tools-search" type="search" placeholder="搜索工具，例如 JSON、时间戳、字数……" autocomplete="off"><kbd>/</kbd></label>
   <div class="tools-toolbar-row"><div class="tools-tabs" role="group" aria-label="工具范围">
-    <button class="tools-tab" type="button" data-tool-view="all" aria-pressed="true">全部工具 <span id="tools-total">4</span></button>
+    <button class="tools-tab" type="button" data-tool-view="all" aria-pressed="true">全部工具 <span id="tools-total">8</span></button>
     <button class="tools-tab" type="button" data-tool-view="favorites" aria-pressed="false">我的收藏 <span id="tools-favorite-count">0</span></button>
     <button class="tools-tab" type="button" data-tool-view="recent" aria-pressed="false">最近使用</button>
-  </div><span class="tools-result-count" id="tools-result-count" aria-live="polite">显示 4 个工具</span></div>
+  </div><span class="tools-result-count" id="tools-result-count" aria-live="polite">显示 8 个工具</span></div>
   <div class="tools-filters" role="group" aria-label="工具分类">
     <button class="filter-chip" type="button" data-tool-category="all" aria-pressed="true">全部分类</button>
     <button class="filter-chip" type="button" data-tool-category="text" aria-pressed="false">文本处理</button>
     <button class="filter-chip" type="button" data-tool-category="dev" aria-pressed="false">开发工具</button>
     <button class="filter-chip" type="button" data-tool-category="web" aria-pressed="false">网络工具</button>
-    <button class="filter-chip" type="button" data-tool-category="time" aria-pressed="false">时间日期</button>
+    <button class="filter-chip" type="button" data-tool-category="time" aria-pressed="false">时间日期</button><button class="filter-chip" type="button" data-tool-category="design" aria-pressed="false">设计配色</button>
   </div>
-  <div class="tools-keywords"><span>试试</span><button type="button" data-tool-keyword="JSON">JSON</button><button type="button" data-tool-keyword="URL">URL</button><button type="button" data-tool-keyword="时间戳">时间戳</button><button type="button" data-tool-keyword="字数">字数</button></div>
+  <div class="tools-keywords"><span>试试</span><button type="button" data-tool-keyword="JSON">JSON</button><button type="button" data-tool-keyword="URL">URL</button><button type="button" data-tool-keyword="时间戳">时间戳</button><button type="button" data-tool-keyword="字数">字数</button><button type="button" data-tool-keyword="Base64">Base64</button><button type="button" data-tool-keyword="正则">正则</button></div>
 </section>
 <div class="tools-empty" id="tools-empty" hidden><strong>没有找到匹配的工具。</strong><span>试试其他关键词，或切换分类。</span><button type="button" id="tools-reset">清除筛选</button></div>
 <section class="tools-grid" id="tools-grid" aria-label="在线工具">
@@ -52,6 +52,11 @@ description: 一组无需安装、在浏览器本地运行的轻量工具：文�
     <div class="tool-actions"><button class="tool-button tool-button-primary" id="url-encode" type="button">编码</button><button class="tool-button" id="url-decode" type="button">解码</button><button class="tool-button" id="url-copy" type="button">复制</button></div>
     <p class="tool-feedback" id="url-status" role="status" aria-live="polite">使用 encodeURIComponent / decodeURIComponent。</p>
   </article>
+
+<article class="tool-card" data-tool-id="base64" data-tool-category="dev" data-tool-keywords="Base64 编码 解码 UTF-8"><div class="tool-card-heading"><div><p class="eyebrow">05 / ENCODE</p><h2>Base64 编解码</h2></div><span class="tool-symbol">B64</span></div><p class="tool-description">编码或解码文本，支持中文与 UTF-8。</p><label class="tool-label" for="base64-input">输入文本</label><textarea class="tool-textarea" id="base64-input" rows="4"></textarea><div class="tool-actions"><button class="tool-button tool-button-primary" id="base64-encode" type="button">编码</button><button class="tool-button" id="base64-decode" type="button">解码</button><button class="tool-button" id="base64-copy" type="button">复制</button></div><p class="tool-feedback" id="base64-status" role="status">使用 UTF-8。</p></article>
+<article class="tool-card" data-tool-id="regex" data-tool-category="dev" data-tool-keywords="正则表达式 Regex 测试 匹配"><div class="tool-card-heading"><div><p class="eyebrow">06 / PATTERN</p><h2>正则表达式测试</h2></div><span class="tool-symbol">.*</span></div><p class="tool-description">实时测试匹配结果，查看命中内容与位置。</p><label class="tool-label" for="regex-pattern">正则表达式</label><input class="tool-input" id="regex-pattern" placeholder="输入正则表达式"><label class="tool-label" for="regex-flags">Flags</label><input class="tool-input" id="regex-flags" value="gi"><label class="tool-label" for="regex-text">测试文本</label><textarea class="tool-textarea" id="regex-text" rows="4"></textarea><p class="tool-feedback" id="regex-status" role="status">输入表达式和文本后自动测试。</p><ol class="regex-matches" id="regex-matches"></ol></article>
+<article class="tool-card" data-tool-id="color" data-tool-category="design" data-tool-keywords="颜色转换 HEX RGB HSL 色值"><div class="tool-card-heading"><div><p class="eyebrow">07 / COLOR</p><h2>颜色转换</h2></div><span class="tool-symbol">◉</span></div><p class="tool-description">输入 HEX 或 RGB，查看 HEX、RGB、HSL 色值。</p><label class="tool-label" for="color-input">颜色值</label><div class="color-input-row"><input class="tool-input" id="color-input" value="#FF795F"><input id="color-picker" type="color" value="#ff795f" aria-label="选择颜色"></div><div class="color-swatch" id="color-swatch"></div><div class="color-values"><button class="color-value" data-copy-color="hex" type="button"><span>HEX</span><b id="color-hex">#FF795F</b></button><button class="color-value" data-copy-color="rgb" type="button"><span>RGB</span><b id="color-rgb">255, 121, 95</b></button><button class="color-value" data-copy-color="hsl" type="button"><span>HSL</span><b id="color-hsl">9, 100%, 69%</b></button></div><p class="tool-feedback" id="color-status" role="status">点击色值即可复制。</p></article>
+<article class="tool-card tool-card-wide" data-tool-id="markdown" data-tool-category="text" data-tool-keywords="Markdown 编辑器 预览 文档"><div class="tool-card-heading"><div><p class="eyebrow">08 / WRITING</p><h2>Markdown 即时预览</h2></div><span class="tool-symbol">M↓</span></div><p class="tool-description">左侧编写 Markdown，右侧即时预览；不执行原始 HTML。</p><div class="markdown-workspace"><div><label class="tool-label" for="markdown-input">编辑内容</label><textarea class="tool-textarea markdown-editor" id="markdown-input" rows="12"></textarea></div><div><div class="tool-label">实时预览</div><div class="markdown-preview" id="markdown-preview"></div></div></div><div class="tool-actions"><button class="tool-button" id="markdown-copy" type="button">复制 Markdown</button><button class="tool-button" id="markdown-clear" type="button">清空</button></div><p class="tool-feedback" id="markdown-status" role="status">内容只在本地处理。</p></article>
   <article class="tool-card" data-tool-id="timestamp" data-tool-category="time" data-tool-keywords="时间戳 日期 时间 Unix 秒 毫秒">
     <div class="tool-card-heading"><div><p class="eyebrow">04 / TIME</p><h2>时间戳转换</h2></div><span class="tool-symbol">◷</span></div>
     <p class="tool-description">Unix 时间戳与本地日期时间互转，自动识别秒和毫秒。</p>

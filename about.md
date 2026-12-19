@@ -1,6 +1,7 @@
 ---
 layout: default
 title: 关于
+permalink: /about/
 description: 关于这个博客、作者与网站使用的技术。
 ---
 

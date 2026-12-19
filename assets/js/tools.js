@@ -78,3 +78,70 @@
     }
   }
 })();
+
+  // Tool shed discovery: search, category, favorites and recent history.
+  const grid = $("tools-grid");
+  if (grid) {
+    const cards = Array.from(grid.querySelectorAll("[data-tool-id]"));
+    const search = $("tools-search");
+    const empty = $("tools-empty");
+    const resultCount = $("tools-result-count");
+    const favoriteCount = $("tools-favorite-count");
+    const readStore = (key) => { try { const value = JSON.parse(localStorage.getItem(key) || "[]"); return Array.isArray(value) ? value : []; } catch { return []; } };
+    const writeStore = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} };
+    let favorites = readStore("xiessyy-tool-favorites");
+    let recent = readStore("xiessyy-tool-recent").filter(id => cards.some(card => card.dataset.toolId === id));
+    let view = "all", category = "all";
+    const remember = (id) => { recent = [id, ...recent.filter(item => item !== id)].slice(0, 8); writeStore("xiessyy-tool-recent", recent); if (view === "recent") render(); };
+    const render = () => {
+      const query = (search.value || "").trim().toLocaleLowerCase();
+      let visible = 0;
+      cards.forEach(card => {
+        const id = card.dataset.toolId;
+        const haystack = (card.innerText + " " + card.dataset.toolKeywords).toLocaleLowerCase();
+        const matches = (!query || haystack.includes(query)) &&
+          (category === "all" || card.dataset.toolCategory === category) &&
+          (view !== "favorites" || favorites.includes(id)) &&
+          (view !== "recent" || recent.includes(id));
+        card.hidden = !matches;
+        if (matches) visible++;
+        const button = card.querySelector(".tool-favorite");
+        if (button) { const saved = favorites.includes(id); button.setAttribute("aria-pressed", String(saved)); button.textContent = saved ? "★" : "☆"; button.setAttribute("aria-label", saved ? "取消收藏" : "收藏工具"); button.title = saved ? "取消收藏" : "收藏工具"; }
+      });
+      empty.hidden = visible !== 0;
+      resultCount.textContent = "显示 " + visible + " / " + cards.length + " 个工具";
+      favoriteCount.textContent = favorites.length;
+    };
+    cards.forEach(card => {
+      const id = card.dataset.toolId;
+      const favorite = document.createElement("button");
+      favorite.className = "tool-favorite"; favorite.type = "button"; favorite.textContent = "☆";
+      favorite.addEventListener("click", () => { favorites = favorites.includes(id) ? favorites.filter(item => item !== id) : [id, ...favorites]; writeStore("xiessyy-tool-favorites", favorites); render(); });
+      card.insertBefore(favorite, card.firstChild);
+      card.addEventListener("focusin", () => remember(id), { once: true });
+      card.addEventListener("input", () => remember(id), { once: true });
+      card.addEventListener("click", event => { if (!event.target.closest(".tool-favorite")) remember(id); }, { once: true });
+    });
+    document.querySelectorAll("[data-tool-view]").forEach(button => button.addEventListener("click", () => {
+      view = button.dataset.toolView;
+      document.querySelectorAll("[data-tool-view]").forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+      render();
+    }));
+    document.querySelectorAll("[data-tool-category]").forEach(button => button.addEventListener("click", () => {
+      category = button.dataset.toolCategory;
+      document.querySelectorAll("[data-tool-category]").forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+      render();
+    }));
+    search.addEventListener("input", render);
+    document.querySelectorAll("[data-tool-keyword]").forEach(button => button.addEventListener("click", () => { search.value = button.dataset.toolKeyword; render(); search.focus(); }));
+    $("tools-reset").addEventListener("click", () => {
+      search.value = ""; view = "all"; category = "all";
+      document.querySelectorAll("[data-tool-view]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.toolView === "all")));
+      document.querySelectorAll("[data-tool-category]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.toolCategory === "all")));
+      render();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { event.preventDefault(); search.focus(); }
+    });
+    render();
+  }

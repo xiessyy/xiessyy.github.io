@@ -44,6 +44,7 @@
 }
 </script>
 <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}">
+<script src="{{ '/assets/js/playful.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">跳到正文</a>
@@ -62,6 +63,18 @@
 <main id="main-content" class="shell main-content">
 {{ content }}
 </main>
+<div class="site-context-menu" id="site-context-menu" role="menu" aria-label="网站快捷菜单" hidden>
+  <div class="context-menu-heading"><span>QUICK MENU</span><span>✳</span></div>
+  <button type="button" role="menuitem" data-action="back"><span>←</span> 返回上一页 <kbd>Alt ←</kbd></button>
+  <button type="button" role="menuitem" data-action="reload"><span>↻</span> 重新加载</button>
+  <button type="button" role="menuitem" data-action="top"><span>↑</span> 回到页面顶部</button>
+  <button type="button" role="menuitem" data-action="copy"><span>⧉</span> 复制当前网址</button>
+  <div class="context-menu-divider"></div>
+  <button type="button" role="menuitem" data-action="theme"><span>◐</span> 切换明暗主题</button>
+  <button type="button" role="menuitem" data-action="surprise"><span>✳</span> 抽一张随机任务</button>
+  <p class="context-menu-foot">A LITTLE SHORTCUT, JUST FOR YOU.</p>
+</div>
+<div class="site-toast" id="site-toast" role="status" aria-live="polite"></div>
 <footer class="site-footer">
   <div class="shell footer-inner">
     <a class="footer-brand" href="{{ '/' | relative_url }}">XIESSYY<span>/</span></a>

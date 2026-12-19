@@ -1,0 +1,25 @@
+---
+layout: default
+title: 文章归档
+permalink: /archive/
+description: 按时间整理的文章、笔记与折腾记录。
+---
+<section class="page-intro">
+  <p class="eyebrow">THE WRITING INDEX <span class="eyebrow-sep">/</span> ARCHIVE</p>
+  <h1>文章归档<span class="heading-period">.</span></h1>
+  <p class="page-lead">写过的东西都在这里。按时间排列，慢慢补齐。</p>
+</section>
+<section class="archive-wrap">
+  {% assign year_groups = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+  {% for year in year_groups %}
+  <div class="archive-year">
+    <h2>{{ year.name }}</h2>
+    <ul class="archive-list">
+      {% for post in year.items %}
+      <li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%m.%d" }}</time><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endfor %}
+  {% if site.posts.size == 0 %}<p class="empty-state">还没有文章。</p>{% endif %}
+</section>

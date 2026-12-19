@@ -1,35 +1,84 @@
 ---
 layout: default
 title: 首页
+description: 谢思源的个人网站。记录技术学习、网站构建、折腾过程与日常思考。
 ---
 
-<section class="intro">
-  <h1 class="sitename">{{ site.title }}</h1>
-  <p class="tagline">GAO YI · XIE SIYUAN · 2026</p>
-  <p class="bio">
-    高一学生。课余时间折腾电脑，最近在学做网站。
-    这个博客用来放我写的东西——学到的、踩过的坑、还有一些没想清楚的念头。
-    <strong>更新随缘，但会一直写。</strong>
-  </p>
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="status-dot"></span> PERSONAL WEBSITE <span class="eyebrow-sep">/</span> INDEPENDENTLY BUILT</p>
+    <h1>你好，我是<br><span>谢思源。</span></h1>
+    <p class="hero-lead">一个对技术、网络和创造东西感兴趣的学生。</p>
+    <p class="hero-desc">这里放我的学习记录、项目、踩坑笔记，以及那些值得留下来的想法。不是作品集，也不是什么教程大全，只是一个持续生长的个人空间。</p>
+    <div class="hero-actions">
+      <a class="button button-primary" href="{{ '/archive/' | relative_url }}">浏览文章 <span>↗</span></a>
+      <a class="text-link" href="{{ '/about/' | relative_url }}">认识一下 <span>→</span></a>
+    </div>
+  </div>
+  <aside class="hero-aside" aria-label="个人档案索引">
+    <div class="folio">
+      <div class="folio-top"><span>XIESSYY / PERSONAL LOG</span><span>VOL. 01</span></div>
+      <div class="folio-mark" aria-hidden="true">XS<span>/</span></div>
+      <div class="folio-rule"></div>
+      <div class="folio-bottom"><span>NOTES FROM THE PROCESS</span><strong>LEARN / BUILD / REPEAT</strong></div>
+      <span class="folio-number">001</span>
+    </div>
+  </aside>
 </section>
 
-<section class="posts">
-  <h2 class="sec-title">文章</h2>
+<div class="ticker" aria-label="网站主题">
+  <span>BUILD THINGS</span><i>✳</i><span>BREAK THINGS</span><i>✳</i><span>LEARN AGAIN</span><i>✳</i><span>WRITE IT DOWN</span><i>✳</i><span>BUILD THINGS</span>
+</div>
 
-  {% if site.posts.size == 0 %}
-    <p class="empty">还没有文章。</p>
-  {% else %}
-  <ul class="post-list">
-    {% for post in site.posts %}
-    <li>
-      <div class="pl-meta">
-        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
-        {% if post.categories %}<span class="cat">{{ post.categories | first }}</span>{% endif %}
+<section class="section projects-section">
+  <div class="section-heading">
+    <div><p class="eyebrow">01 / SELECTED WORK</p><h2>正在构建的东西<span class="heading-period">.</span></h2></div>
+    <a class="section-link" href="{{ '/projects/' | relative_url }}">全部项目 <span>↗</span></a>
+  </div>
+  <div class="project-grid">
+    <a class="project-item project-main" href="{{ '/projects/' | relative_url }}#personal-site">
+      <div class="project-art art-browser">
+        <div class="browser-bar"><span></span><span></span><span></span><small>xiessyy.eu.cc</small></div>
+        <div class="browser-content"><b>PERSONAL<br>WEBSITE<span>.</span></b><i>DESIGN / BUILD / WRITE</i><div class="browser-lines"><span></span><span></span><span></span></div></div>
       </div>
-      <a href="{{ post.url | relative_url }}" class="pl-title">{{ post.title }}</a>
-      <p class="pl-excerpt">{{ post.excerpt | strip_html | truncate: 90 }}</p>
-    </li>
+      <div class="project-caption"><div><span class="project-index">01 — WEB</span><h3>个人网站</h3></div><span class="project-arrow">↗</span></div>
+      <p>从页面设计到部署维护，亲手搭建自己的网络空间。</p>
+    </a>
+    <a class="project-item" href="{{ '/projects/' | relative_url }}#comment-system">
+      <div class="project-art art-terminal">
+        <div class="terminal-head"><span>COMMENT_SERVICE / STATUS</span><i>● LIVE</i></div>
+        <div class="terminal-code"><span>01</span> <b>const</b> site = "xiessyy";<br><span>02</span> <b>await</b> publish(comment);<br><span>03</span> <em>// saved to D1</em><br><span>04</span> <strong>→ deployed</strong></div>
+      </div>
+      <div class="project-caption"><div><span class="project-index">02 — BACKEND</span><h3>评论系统</h3></div><span class="project-arrow">↗</span></div>
+      <p>基于 Workers 与 D1 的轻量评论服务。</p>
+    </a>
+  </div>
+</section>
+
+<section class="section writing-section">
+  <div class="section-heading">
+    <div><p class="eyebrow">02 / RECENT WRITING</p><h2>最近写的<span class="heading-period">.</span></h2></div>
+    <a class="section-link" href="{{ '/archive/' | relative_url }}">文章归档 <span>↗</span></a>
+  </div>
+  {% if site.posts.size == 0 %}
+    <p class="empty-state">新内容正在路上。</p>
+  {% else %}
+  <div class="writing-list">
+    {% for post in site.posts limit:6 %}
+    <article class="writing-row">
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+      <div class="writing-info">
+        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+        {% if post.excerpt %}<p>{{ post.excerpt | strip_html | normalize_whitespace | truncate: 110 }}</p>{% endif %}
+      </div>
+      <span class="writing-arrow">↗</span>
+    </article>
     {% endfor %}
-  </ul>
+  </div>
   {% endif %}
+</section>
+
+<section class="bottom-note">
+  <div><p class="eyebrow">A SMALL CORNER OF THE INTERNET</p><h2>把想法落到实处。<br><span>然后继续下一件。</span></h2></div>
+  <a class="round-link" href="{{ '/about/' | relative_url }}" aria-label="了解更多">↗</a>
 </section>

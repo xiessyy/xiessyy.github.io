@@ -1,0 +1,17 @@
+---
+layout: default
+title: 站内搜索
+permalink: /search/
+description: 搜索本站文章与技术笔记。\nnoindex: true\nsitemap: false
+---
+<section class="page-intro">
+  <p class="eyebrow">FIND SOMETHING <span class="eyebrow-sep">/</span> SEARCH</p>
+  <h1>找点东西<span class="heading-period">.</span></h1>
+  <p class="page-lead">输入标题或关键词，搜索本站文章。</p>
+  <form class="search-box" id="site-search">
+    <input id="search-query" type="search" placeholder="试试：Cloudflare、网站、记录……" autocomplete="off" aria-label="搜索文章">
+    <button type="submit">搜索 ↗</button>
+  </form>
+</section>
+<div class="search-results" id="search-results" aria-live="polite"><p class="search-empty">输入关键词开始搜索。</p></div>
+<script src="{{ '/assets/js/search.js' | relative_url }}" defer></script>

@@ -388,3 +388,28 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   outline:2px solid var(--accent);
   outline-offset:3px;
 }
+
+/* Native UI should follow the active color scheme. */
+:root {
+  color-scheme: light dark;
+}
+
+/* Keep long headings readable without changing body copy rhythm. */
+.sitename,
+.post-head h1,
+.post-body h2,
+.pl-title {
+  text-wrap: pretty;
+}
+
+/* Avoid decorative motion for readers who request reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -2,7 +2,7 @@ title: 谢思源
 description: 一名高一学生的技术学习与生活记录
 author: 谢思源
 
-url: ""
+url: "https://xiessyy.eu.cc"
 baseurl: ""
 permalink: /posts/:title/
 timezone: Asia/Shanghai
@@ -17,3 +17,6 @@ defaults:
       path: "_posts"
     values:
       layout: post
+
+include:
+  - _headers

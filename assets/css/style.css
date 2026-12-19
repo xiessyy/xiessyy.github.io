@@ -370,3 +370,21 @@ a{ color: var(--accent); text-decoration: none; }
   .post-body > p:first-of-type::first-letter{ font-size: 2.8em; }
   .site-header nav{ gap: 13px; }
 }
+
+/* 键盘可访问性 */
+.skip-link{
+  position:absolute;
+  left:12px;
+  top:-60px;
+  z-index:100;
+  padding:8px 12px;
+  background:var(--paper);
+  color:var(--ink);
+  border:1px solid var(--line);
+  border-radius:3px;
+}
+.skip-link:focus{ top:12px; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:3px;
+}

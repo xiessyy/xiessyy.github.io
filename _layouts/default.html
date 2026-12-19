@@ -55,6 +55,7 @@
       <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>首页</a>
       <a href="{{ '/archive/' | relative_url }}"{% if page.url contains '/archive' %} aria-current="page"{% endif %}>文章</a>
       <a href="{{ '/projects/' | relative_url }}"{% if page.url contains '/projects' %} aria-current="page"{% endif %}>项目</a>
+      <a href="{{ '/playground/' | relative_url }}"{% if page.url contains '/playground' %} aria-current="page"{% endif %}>玩玩</a>
       <a href="{{ '/about/' | relative_url }}"{% if page.url contains '/about' %} aria-current="page"{% endif %}>关于</a>
       <a class="nav-search" href="{{ '/search/' | relative_url }}" aria-label="站内搜索">⌕</a>
     </nav>
@@ -72,6 +73,7 @@
   <div class="context-menu-divider"></div>
   <button type="button" role="menuitem" data-action="theme"><span>◐</span> 切换明暗主题</button>
   <button type="button" role="menuitem" data-action="surprise"><span>✳</span> 抽一张随机任务</button>
+  <button type="button" role="menuitem" data-action="playground"><span>↗</span> 打开互动实验室</button>
   <p class="context-menu-foot">A LITTLE SHORTCUT, JUST FOR YOU.</p>
 </div>
 <div class="site-toast" id="site-toast" role="status" aria-live="polite"></div>

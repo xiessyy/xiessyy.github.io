@@ -1,8 +1,7 @@
 (() => {
   const root = document.querySelector('[data-library]');
   if (!root) return;
-  const cards = [...root.querySelectorAll('[data-topic-card]')];
-  const groups = [...root.querySelectorAll('[data-topic-group]')];
+  const categoryButtons = [...root.querySelectorAll('[data-topic-card]')];
   const rows = [...root.querySelectorAll('[data-post-row]')];
   const search = root.querySelector('[data-library-search]');
   const count = root.querySelector('[data-result-count]');
@@ -13,42 +12,36 @@
   const normalize = value => (value || '').toLocaleLowerCase().trim();
   function update() {
     let visible = 0;
-    groups.forEach(group => {
-      const topic = group.dataset.topicGroup;
-      const groupRows = rows.filter(row => row.dataset.topic === topic);
-      let groupVisible = 0;
-      groupRows.forEach(row => {
-        const subMatch = activeSubtopic === 'all' || row.dataset.subtopic === activeSubtopic;
-        const haystack = normalize(row.dataset.search);
-        const searchMatch = !query || haystack.includes(query);
-        const show = (activeTopic === 'all' || activeTopic === topic) && subMatch && searchMatch;
-        row.hidden = !show;
-        if (show) { visible++; groupVisible++; }
-      });
-      group.hidden = groupVisible === 0;
+    rows.forEach(row => {
+      const topicMatch = activeTopic === 'all' || row.dataset.topic === activeTopic;
+      const subtopicMatch = activeSubtopic === 'all' || row.dataset.subtopic === activeSubtopic;
+      const searchMatch = !query || normalize(row.dataset.search).includes(query);
+      const show = topicMatch && subtopicMatch && searchMatch;
+      row.hidden = !show;
+      if (show) visible++;
     });
-    cards.forEach(card => {
-      const active = card.dataset.topicCard === activeTopic;
-      card.setAttribute('aria-pressed', String(active));
-    });
+    categoryButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.topicCard === activeTopic)));
     root.querySelectorAll('[data-subtopic-group]').forEach(group => {
       group.hidden = group.dataset.subtopicGroup !== activeTopic;
     });
-    if (count) count.textContent = query || activeTopic !== 'all' || activeSubtopic !== 'all' ? visible + ' 篇匹配内容' : '共 ' + rows.length + ' 篇记录';
+    if (count) count.textContent = query || activeTopic !== 'all' || activeSubtopic !== 'all'
+      ? visible + ' 篇匹配文章'
+      : '全部文章 · ' + visible + ' 篇';
     if (empty) empty.hidden = visible !== 0;
   }
-  cards.forEach(card => card.addEventListener('click', () => {
-    activeTopic = card.dataset.topicCard;
+  categoryButtons.forEach(button => button.addEventListener('click', () => {
+    activeTopic = button.dataset.topicCard;
     activeSubtopic = 'all';
-    root.querySelectorAll('[data-subtopic-filter]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.subtopicFilter === 'all')));
-    update();
-    root.querySelector('[data-topic-results]')?.scrollIntoView({behavior:'smooth',block:'start'});
-  }));
-  root.querySelectorAll('[data-subtopic-filter]').forEach(button => button.addEventListener('click', () => {
-    activeSubtopic = button.dataset.subtopicFilter;
-    root.querySelectorAll('[data-subtopic-filter]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    root.querySelectorAll('[data-subtopic-filter]').forEach(item => item.setAttribute('aria-pressed', String(item.dataset.subtopicFilter === 'all')));
     update();
   }));
+  root.querySelectorAll('[data-subtopic-group]').forEach(group => {
+    group.querySelectorAll('[data-subtopic-filter]').forEach(button => button.addEventListener('click', () => {
+      activeSubtopic = button.dataset.subtopicFilter;
+      group.querySelectorAll('[data-subtopic-filter]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      update();
+    }));
+  });
   root.querySelectorAll('[data-reset-library]').forEach(button => button.addEventListener('click', () => {
     activeTopic = 'all'; activeSubtopic = 'all'; query = '';
     if (search) search.value = '';

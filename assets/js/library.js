@@ -31,6 +31,9 @@
       const active = card.dataset.topicCard === activeTopic;
       card.setAttribute('aria-pressed', String(active));
     });
+    root.querySelectorAll('[data-subtopic-group]').forEach(group => {
+      group.hidden = group.dataset.subtopicGroup !== activeTopic;
+    });
     if (count) count.textContent = query || activeTopic !== 'all' || activeSubtopic !== 'all' ? visible + ' 篇匹配内容' : '共 ' + rows.length + ' 篇记录';
     if (empty) empty.hidden = visible !== 0;
   }

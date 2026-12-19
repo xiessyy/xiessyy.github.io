@@ -265,7 +265,7 @@
       const id=card.dataset.toolId,button=document.createElement("button");
       button.type="button";button.className="tool-favorite";button.setAttribute("aria-pressed",String(favorites.includes(id)));
       button.setAttribute("aria-label",favorites.includes(id)?"取消收藏":"收藏工具");
-      button.addEventListener("click",()=>{favorites=favorites.includes(id)?favorites.filter(item=>item!==id):[id,...favorites];safeWrite("xiessyy-tool-favorites",favorites);render();});
+      button.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();favorites=favorites.includes(id)?favorites.filter(item=>item!==id):[id,...favorites];safeWrite("xiessyy-tool-favorites",favorites);render();});
       card.insertBefore(button,card.firstChild);
       card.addEventListener("click",event=>{if(!event.target.closest(".tool-favorite"))rememberTool(id);});
       card.addEventListener("keydown",()=>rememberTool(id));
@@ -275,9 +275,9 @@
       document.querySelectorAll("[data-tool-view]").forEach(item=>item.setAttribute("aria-pressed",String(item===button)));
       render();
     }));
-    document.querySelectorAll("[data-tool-category]").forEach(button=>button.addEventListener("click",()=>{
+    document.querySelectorAll(".tools-filters [data-tool-category]").forEach(button=>button.addEventListener("click",()=>{
       category=button.dataset.toolCategory;
-      document.querySelectorAll("[data-tool-category]").forEach(item=>item.setAttribute("aria-pressed",String(item===button)));
+      document.querySelectorAll(".tools-filters [data-tool-category]").forEach(item=>item.setAttribute("aria-pressed",String(item===button)));
       render();
     }));
     if(search)search.addEventListener("input",render);
@@ -287,7 +287,7 @@
     bind("tools-reset","click",()=>{
       if(search)search.value="";view="all";category="all";
       document.querySelectorAll("[data-tool-view]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.toolView==="all")));
-      document.querySelectorAll("[data-tool-category]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.toolCategory==="all")));
+      document.querySelectorAll(".tools-filters [data-tool-category]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.toolCategory==="all")));
       render();
     });
     document.addEventListener("keydown",event=>{

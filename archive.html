@@ -1,25 +1,66 @@
 ---
 layout: default
-title: 文章归档
+title: 内容中心
 permalink: /archive/
-description: 按时间整理的文章、笔记与折腾记录。
+description: 按主题和时间浏览 XIESSYY 的技术笔记、项目记录与灵感收藏。
 ---
 <section class="page-intro">
-  <p class="eyebrow">THE WRITING INDEX <span class="eyebrow-sep">/</span> ARCHIVE</p>
-  <h1>文章归档<span class="heading-period">.</span></h1>
-  <p class="page-lead">写过的东西都在这里。按时间排列，慢慢补齐。</p>
+  <p class="eyebrow">THE KNOWLEDGE INDEX <span class="eyebrow-sep">/</span> LIBRARY</p>
+  <h1>内容中心<span class="heading-period">.</span></h1>
+  <p class="page-lead">不只按时间翻找。按你感兴趣的主题进入，再慢慢探索相关记录。</p>
+  <div class="library-shortcuts">
+    <a href="{{ '/search/' | relative_url }}">⌕ 搜索全部文章</a>
+    <a href="{{ '/tools/' | relative_url }}">⌘ 打开工具箱</a>
+  </div>
 </section>
-<section class="archive-wrap">
+<section class="library-section" aria-labelledby="topics-title">
+  <div class="section-heading"><div><p class="eyebrow">01 / TOPICS</p><h2 id="topics-title">按主题探索<span class="heading-period">.</span></h2></div></div>
+  {% assign category_groups = site.posts | map: "categories" | join: "," | split: "," | uniq | sort %}
+  <div class="topic-grid">
+    {% for category in category_groups %}
+      {% assign category_name = category | strip %}
+      {% if category_name != "" %}
+      {% assign category_posts = site.posts | where_exp: "post", "post.categories contains category_name" %}
+      <a class="topic-card" href="#topic-{{ category_name | slugify }}">
+        <span class="topic-count">{{ category_posts.size | prepend: "00" | slice: -2, 2 }} NOTES</span>
+        <strong>{{ category_name | escape }}</strong>
+        <span>浏览相关记录 ↗</span>
+      </a>
+      {% endif %}
+    {% endfor %}
+    <a class="topic-card topic-card-all" href="#timeline"><span class="topic-count">FULL INDEX</span><strong>全部文章</strong><span>按时间浏览 ↘</span></a>
+  </div>
+</section>
+<section class="library-section" aria-labelledby="topic-posts-title">
+  <div class="section-heading"><div><p class="eyebrow">02 / BROWSE BY TOPIC</p><h2 id="topic-posts-title">主题索引<span class="heading-period">.</span></h2></div></div>
+  {% for category in category_groups %}
+    {% assign category_name = category | strip %}
+    {% if category_name != "" %}
+    {% assign category_posts = site.posts | where_exp: "post", "post.categories contains category_name" %}
+    <div class="topic-group" id="topic-{{ category_name | slugify }}">
+      <div class="topic-group-heading"><h3>{{ category_name | escape }}</h3><span>{{ category_posts.size }} 篇记录</span></div>
+      <div class="writing-list">
+        {% for post in category_posts %}
+        <article class="writing-row">
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+          <div class="writing-info"><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>{% if post.description %}<p>{{ post.description | escape | truncate: 110 }}</p>{% elsif post.excerpt %}<p>{{ post.excerpt | strip_html | normalize_whitespace | truncate: 110 }}</p>{% endif %}</div>
+          <span class="writing-arrow">↗</span>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  {% endfor %}
+</section>
+<section class="library-section" id="timeline" aria-labelledby="timeline-title">
+  <div class="section-heading"><div><p class="eyebrow">03 / CHRONOLOGICAL</p><h2 id="timeline-title">时间线<span class="heading-period">.</span></h2></div></div>
   {% assign year_groups = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
   {% for year in year_groups %}
-  <div class="archive-year">
-    <h2>{{ year.name }}</h2>
-    <ul class="archive-list">
-      {% for post in year.items %}
-      <li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%m.%d" }}</time><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>
-      {% endfor %}
-    </ul>
-  </div>
+  <div class="archive-year"><h3>{{ year.name }}</h3><ul class="archive-list">
+    {% for post in year.items %}
+    <li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%m.%d" }}</time><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>
+    {% endfor %}
+  </ul></div>
   {% endfor %}
-  {% if site.posts.size == 0 %}<p class="empty-state">还没有文章。</p>{% endif %}
+  {% if site.posts.size == 0 %}<p class="empty-state">第一篇记录正在路上。</p>{% endif %}
 </section>

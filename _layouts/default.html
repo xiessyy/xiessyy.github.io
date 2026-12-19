@@ -50,7 +50,15 @@
 <a class="skip-link" href="#main-content">跳到正文</a>
 <header class="site-header">
   <div class="shell header-inner">
-    <a class="brand" href="{{ '/' | relative_url }}" aria-label="返回首页"><span class="brand-mark">X.</span><span>XIESSYY<span class="brand-dot">/</span>LOG</span></a>
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="XIESSYY，返回首页">
+      <svg class="brand-symbol" viewBox="0 0 48 48" role="img" aria-hidden="true" focusable="false">
+        <rect class="brand-symbol-bg" x="1" y="1" width="46" height="46" rx="10"/>
+        <path class="brand-symbol-cut" d="M10 9h10l18 23v7H28L10 16z"/>
+        <path class="brand-symbol-core" d="M36 9h3v10L19 39H9v-8z"/>
+        <path class="brand-symbol-flash" d="M29 9h8l-7 9-5-6z"/>
+      </svg>
+      <span class="brand-wordmark"><strong>XIESSYY</strong><small>INDEPENDENT LOG<span> / 01</span></small></span>
+    </a>
     <nav class="main-nav" aria-label="主导航">
       <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>首页</a>
       <a href="{{ '/archive/' | relative_url }}"{% if page.url contains '/archive' %} aria-current="page"{% endif %}>文章</a>

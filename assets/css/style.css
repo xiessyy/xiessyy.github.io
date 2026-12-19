@@ -729,11 +729,24 @@ button, input { font: inherit; }
 .tool-open-link{display:flex;justify-content:space-between;align-items:center;margin-top:13px;padding-top:12px;border-top:1px solid var(--line);color:var(--accent);font-size:11px}
 .tool-open-link span{font:16px var(--mono);transition:transform .18s}
 .tool-open-link:hover span{transform:translate(3px,-3px)}
-.tool-detail-intro{padding-bottom:28px}
-.tool-back-link{display:inline-flex;align-items:center;gap:7px;margin-bottom:28px;color:var(--muted);font-size:11px}
+.tool-detail-intro{max-width:760px;margin-inline:auto;padding-bottom:12px}
+.tool-back-link{display:inline-flex;align-items:center;gap:7px;margin-bottom:16px;color:var(--muted);font-size:11px}
 .tool-back-link:hover{color:var(--accent)}
-.tool-detail-layout{max-width:860px;margin:0 auto}
-.tool-detail-card{padding:clamp(22px,4vw,38px)}
-.tool-detail-card .tool-card-heading h2{font-size:clamp(24px,4vw,34px)}
-.tool-detail-note{max-width:860px;margin:38px auto 30px}
+.tool-detail-intro .page-lead{max-width:600px}
+.tool-detail-layout{max-width:720px;margin:0 auto}
+.tool-detail-card{padding:22px}
+.tool-detail-card .tool-card-heading{margin-bottom:12px}
+.tool-detail-card .tool-card-heading h2{font-size:22px}
+.tool-detail-card .tool-description{margin:8px 0 14px;font-size:11px}
+.tool-detail-card .tool-label{margin-top:10px}
+.tool-detail-card .tool-textarea,.tool-detail-card .tool-input{padding:10px 11px}
+.tool-detail-card .tool-stats{gap:8px 16px;padding:10px 0}
+.tool-detail-note{max-width:720px;margin:22px auto 24px}
 .tool-detail-note a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:600px){
+ .tool-detail-intro{padding-bottom:8px}
+ .tool-back-link{margin-bottom:12px}
+ .tool-detail-card{padding:16px}
+ .tool-detail-card .tool-card-heading h2{font-size:20px}
+ .tool-detail-note{margin-top:18px}
+}

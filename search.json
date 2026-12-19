@@ -1,5 +1,5 @@
 ---
-layout: null
+layout: null\nsitemap: false
 ---
 [
 {% for post in site.posts %}

@@ -1,11 +1,299 @@
-(()=>{const $=id=>document.getElementById(id),msg=(e,t,s)=>{e.textContent=t;if(s)e.dataset.state=s;},copy=async(v,s)=>{try{await navigator.clipboard.writeText(v);msg(s,"✓ 已复制。","success");}catch{msg(s,"复制失败，请检查剪贴板权限。","error");}};
-const t=$("text-input");if(t){const u=()=>{let v=t.value;$("text-chars").textContent=v.length;$("text-no-space").textContent=v.replace(/\s/g,"").length;$("text-words").textContent=(v.trim().match(/[\p{L}\p{N}]+/gu)||[]).length;$("text-lines").textContent=v?v.split(/\r\n|\r|\n/).length:0;};t.addEventListener("input",u);$("text-clear").onclick=()=>{t.value="";u();};u();}
-const j=$("json-input");if(j){let s=$("json-status"),f=c=>{try{j.value=JSON.stringify(JSON.parse(j.value),null,c?0:2);msg(s,"✓ JSON 转换完成。","success");}catch(e){msg(s,"格式错误："+e.message,"error");}};$("json-format").onclick=()=>f(false);$("json-minify").onclick=()=>f(true);$("json-copy").onclick=()=>copy(j.value,s);}
-const u=$("url-input");if(u){let s=$("url-status");$("url-encode").onclick=()=>{u.value=encodeURIComponent(u.value);msg(s,"✓ 编码完成。","success");};$("url-decode").onclick=()=>{try{u.value=decodeURIComponent(u.value);msg(s,"✓ 解码完成。","success");}catch{msg(s,"解码失败，请检查内容。","error");}};$("url-copy").onclick=()=>copy(u.value,s);}
-const ts=$("timestamp-input");if(ts){let s=$("timestamp-status");$("timestamp-to-date").onclick=()=>{let n=Number(ts.value),d=new Date(Math.abs(n)<1e11?n*1000:n);if(!ts.value.trim()||!Number.isFinite(n)||isNaN(d.getTime())){msg(s,"请输入有效时间戳。","error");return;}$("date-input").value=new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,16);msg(s,d.toLocaleString(),"success");};$("timestamp-now").onclick=()=>{ts.value=Math.floor(Date.now()/1000);$("timestamp-to-date").click();};$("date-to-timestamp").onclick=()=>{let v=$("date-input").value;if(!v){msg(s,"请先选择日期。","error");return;}let n=new Date(v).getTime();msg(s,"秒："+Math.floor(n/1000)+" · 毫秒："+n,"success");};}
-const b=$("base64-input");if(b){let s=$("base64-status");$("base64-encode").onclick=()=>{try{b.value=btoa(Array.from(new TextEncoder().encode(b.value),x=>String.fromCharCode(x)).join(""));msg(s,"✓ UTF-8 Base64 编码完成。","success");}catch{msg(s,"编码失败。","error");}};$("base64-decode").onclick=()=>{try{b.value=new TextDecoder("utf-8",{fatal:true}).decode(Uint8Array.from(atob(b.value.trim()),c=>c.charCodeAt(0)));msg(s,"✓ 解码完成。","success");}catch{msg(s,"Base64 内容无效。","error");}};$("base64-copy").onclick=()=>copy(b.value,s);}
-const rp=$("regex-pattern");if(rp){let s=$("regex-status"),list=$("regex-matches"),run=()=>{list.replaceChildren();if(!rp.value||!$("regex-text").value){msg(s,"输入表达式和文本后自动测试。");return;}try{let re=new RegExp(rp.value,$("regex-flags").value.replace(/g/g,"")+"g"),v=$("regex-text").value,m,n=0;while((m=re.exec(v))&&n<100){let li=document.createElement("li"),code=document.createElement("code"),pos=document.createElement("span");code.textContent=m[0]||"(空匹配)";pos.textContent="位置 "+m.index;li.append(code,pos);list.append(li);n++;if(!m[0])re.lastIndex++;}msg(s,"✓ 匹配 "+n+" 处","success");}catch(e){msg(s,"正则错误："+e.message,"error");}};[rp,$("regex-flags"),$("regex-text")].forEach(x=>x.addEventListener("input",run));}
-const ci=$("color-input");if(ci){let s=$("color-status"),picker=$("color-picker"),run=v=>{let r,g,b;if(/^#?[\da-f]{3}$/i.test(v)){v=v.replace("#","");r=parseInt(v[0]+v[0],16);g=parseInt(v[1]+v[1],16);b=parseInt(v[2]+v[2],16);}else if(/^#?[\da-f]{6}$/i.test(v)){v=v.replace("#","");r=parseInt(v.slice(0,2),16);g=parseInt(v.slice(2,4),16);b=parseInt(v.slice(4,6),16);}else{let m=v.match(/^rgb\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)$/i);if(!m){msg(s,"请输入 #RGB、#RRGGBB 或 rgb(r, g, b)。","error");return;}[r,g,b]=m.slice(1).map(Number);if([r,g,b].some(x=>x>255)){msg(s,"RGB 数值范围为 0–255。","error");return;}}let hex="#"+[r,g,b].map(x=>x.toString(16).padStart(2,"0")).join("").toUpperCase(),R=r/255,G=g/255,B=b/255,M=Math.max(R,G,B),m=Math.min(R,G,B),d=M-m,L=(M+m)/2,H=0,S=0;if(d){S=d/(1-Math.abs(2*L-1));H=(M===R?((G-B)/d)%6:M===G?(B-R)/d+2:(R-G)/d+4)*60;if(H<0)H+=360;}$("color-hex").textContent=hex;$("color-rgb").textContent=r+", "+g+", "+b;$("color-hsl").textContent=Math.round(H)+", "+Math.round(S*100)+"%, "+Math.round(L*100)+"%";$("color-swatch").style.background=hex;picker.value=hex.toLowerCase();msg(s,"✓ 颜色解析成功。","success");};ci.oninput=()=>run(ci.value);picker.oninput=()=>{ci.value=picker.value.toUpperCase();run(ci.value);};document.querySelectorAll("[data-copy-color]").forEach(x=>x.onclick=()=>copy($("color-"+x.dataset.copyColor).textContent,s));run(ci.value);}
-const md=$("markdown-input");if(md){let p=$("markdown-preview"),s=$("markdown-status"),esc=x=>x.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),render=()=>{let out="",list=false;for(let line of esc(md.value).split(/\r?\n/)){let h=line.match(/^(#{1,3})\s+(.+)$/),li=line.match(/^[-*]\s+(.+)$/);line=line.replace(/\x60([^\x60]+)\x60/g,"<code>$1</code>").replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/\*([^*]+)\*/g,"<em>$1</em>");if(li){if(!list){out+="<ul>";list=true;}out+="<li>"+li[1]+"</li>";continue;}if(list){out+="</ul>";list=false;}if(h)out+="<h"+h[1].length+">"+h[2]+"</h"+h[1].length+">";else if(line.trim())out+="<p>"+line+"</p>";}if(list)out+="</ul>";p.innerHTML=out||"预览会显示在这里。";};md.oninput=render;render();$("markdown-copy").onclick=()=>copy(md.value,s);$("markdown-clear").onclick=()=>{md.value="";render();msg(s,"已清空。");};}
-const grid=$("tools-grid");if(grid){let cards=[...grid.querySelectorAll("[data-tool-id]")],search=$("tools-search"),empty=$("tools-empty"),count=$("tools-result-count"),fc=$("tools-favorite-count"),read=k=>{try{return JSON.parse(localStorage.getItem(k)||"[]");}catch{return[];}},write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch{}},ids=new Set(cards.map(c=>c.dataset.toolId)),fav=read("xiessyy-tool-favorites").filter(x=>ids.has(x)),recent=read("xiessyy-tool-recent").filter(x=>ids.has(x));let view="all",cat="all";const remember=id=>{recent=[id,...recent.filter(x=>x!==id)].slice(0,8);write("xiessyy-tool-recent",recent);if(view==="recent")render();},render=()=>{let q=search.value.toLowerCase(),n=0;cards.forEach(c=>{let id=c.dataset.toolId,show=(!q||(c.innerText+" "+c.dataset.toolKeywords).toLowerCase().includes(q))&&(cat==="all"||cat===c.dataset.toolCategory)&&(view!=="favorites"||fav.includes(id))&&(view!=="recent"||recent.includes(id));c.hidden=!show;if(show)n++;let btn=c.querySelector(".tool-favorite");if(btn){let on=fav.includes(id);btn.textContent=on?"★":"☆";btn.setAttribute("aria-pressed",String(on));btn.setAttribute("aria-label",on?"取消收藏":"收藏工具");}});empty.hidden=n>0;count.textContent="显示 "+n+" / "+cards.length+" 个工具";fc.textContent=fav.length;};cards.forEach(c=>{let id=c.dataset.toolId,btn=document.createElement("button");btn.type="button";btn.className="tool-favorite";btn.textContent="☆";btn.onclick=()=>{fav=fav.includes(id)?fav.filter(x=>x!==id):[id,...fav];write("xiessyy-tool-favorites",fav);render();};c.insertBefore(btn,c.firstChild);c.addEventListener("focusin",()=>remember(id));c.addEventListener("input",()=>remember(id));c.addEventListener("click",e=>{if(!e.target.closest(".tool-favorite"))remember(id);});});document.querySelectorAll("button[data-tool-view]").forEach(x=>x.onclick=()=>{view=x.dataset.toolView;document.querySelectorAll("button[data-tool-view]").forEach(y=>y.setAttribute("aria-pressed",String(x===y)));render();});document.querySelectorAll("button[data-tool-category]").forEach(x=>x.onclick=()=>{cat=x.dataset.toolCategory;document.querySelectorAll("button[data-tool-category]").forEach(y=>y.setAttribute("aria-pressed",String(x===y)));render();});search.oninput=render;document.querySelectorAll("[data-tool-keyword]").forEach(x=>x.onclick=()=>{search.value=x.dataset.toolKeyword;render();search.focus();});$("tools-reset").onclick=()=>{search.value="";view="all";cat="all";document.querySelectorAll("button[data-tool-view]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.toolView==="all")));document.querySelectorAll("button[data-tool-category]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.toolCategory==="all")));render();};document.addEventListener("keydown",e=>{if(e.key==="/"&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();search.focus();}});render();}
+(()=>{
+  "use strict";
+  const $=id=>document.getElementById(id);
+  const status=(el,text,state)=>{
+    if(!el)return;
+    el.textContent=text;
+    if(state)el.dataset.state=state;
+    else delete el.dataset.state;
+  };
+  const bind=(id,event,handler)=>{
+    const el=$(id);
+    if(el)el.addEventListener(event,handler);
+    return el;
+  };
+  const safeRead=key=>{
+    try{const value=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(value)?value:[];}catch{return[];}
+  };
+  const safeWrite=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));}catch{}};
+  const rememberTool=id=>{
+    if(!id)return;
+    const recent=safeRead("xiessyy-tool-recent");
+    safeWrite("xiessyy-tool-recent",[id,...recent.filter(x=>x!==id)].slice(0,8));
+  };
+  const copy=async(value,feedback)=>{
+    try{
+      if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(value);
+      else throw new Error("clipboard unavailable");
+      status(feedback,"✓ 已复制到剪贴板。","success");
+    }catch{
+      const field=document.createElement("textarea");
+      field.value=value;field.setAttribute("readonly","");field.style.position="fixed";field.style.opacity="0";
+      document.body.append(field);field.select();
+      let ok=false;try{ok=document.execCommand("copy");}catch{}
+      field.remove();
+      status(feedback,ok?"✓ 已复制到剪贴板。":"复制失败，请手动选择内容复制。",ok?"success":"error");
+    }
+  };
+
+  const detailCard=document.querySelector(".tool-detail-card[data-tool-id]");
+  if(detailCard)rememberTool(detailCard.dataset.toolId);
+
+  const textInput=$("text-input");
+  if(textInput){
+    const update=()=>{
+      const value=textInput.value,chars=Array.from(value);
+      const words=typeof Intl.Segmenter==="function"
+        ?Array.from(new Intl.Segmenter(undefined,{granularity:"word"}).segment(value)).filter(x=>x.isWordLike).length
+        :(value.trim().match(/[\p{L}\p{N}]+/gu)||[]).length;
+      $("text-chars").textContent=chars.length;
+      $("text-no-space").textContent=chars.filter(ch=>!/\s/u.test(ch)).length;
+      $("text-words").textContent=words;
+      $("text-lines").textContent=value?value.split(/\r\n|\r|\n/).length:0;
+    };
+    textInput.addEventListener("input",update);
+    bind("text-clear","click",()=>{textInput.value="";update();textInput.focus();});
+    update();
+  }
+
+  const jsonInput=$("json-input");
+  if(jsonInput){
+    const feedback=$("json-status");
+    const transform=minify=>{
+      if(!jsonInput.value.trim()){status(feedback,"请先输入 JSON 内容。","error");return;}
+      try{
+        jsonInput.value=JSON.stringify(JSON.parse(jsonInput.value),null,minify?0:2);
+        status(feedback,minify?"✓ JSON 已压缩。":"✓ JSON 已格式化。","success");
+      }catch(error){status(feedback,"JSON 格式错误："+error.message,"error");}
+    };
+    bind("json-format","click",()=>transform(false));
+    bind("json-minify","click",()=>transform(true));
+    bind("json-copy","click",()=>copy(jsonInput.value,feedback));
+  }
+
+  const urlInput=$("url-input");
+  if(urlInput){
+    const feedback=$("url-status");
+    bind("url-encode","click",()=>{
+      try{urlInput.value=encodeURIComponent(urlInput.value);status(feedback,"✓ 编码完成。","success");}
+      catch(error){status(feedback,"编码失败："+error.message,"error");}
+    });
+    bind("url-decode","click",()=>{
+      try{urlInput.value=decodeURIComponent(urlInput.value);status(feedback,"✓ 解码完成。","success");}
+      catch{status(feedback,"解码失败：请检查百分号编码是否完整。","error");}
+    });
+    bind("url-copy","click",()=>copy(urlInput.value,feedback));
+  }
+
+  const timestampInput=$("timestamp-input");
+  if(timestampInput){
+    const feedback=$("timestamp-status");
+    bind("timestamp-to-date","click",()=>{
+      const raw=timestampInput.value.trim(),number=Number(raw);
+      if(!raw||!Number.isFinite(number)){status(feedback,"请输入有效的秒或毫秒时间戳。","error");return;}
+      const date=new Date(Math.abs(number)<1e11?number*1000:number);
+      if(!Number.isFinite(date.getTime())){status(feedback,"时间戳超出可转换范围。","error");return;}
+      $("date-input").value=new Date(date.getTime()-date.getTimezoneOffset()*60000).toISOString().slice(0,16);
+      status(feedback,date.toLocaleString()+"（按当前设备时区）","success");
+    });
+    bind("timestamp-now","click",()=>{timestampInput.value=Math.floor(Date.now()/1000);$("timestamp-to-date").click();});
+    bind("date-to-timestamp","click",()=>{
+      const raw=$("date-input").value;
+      if(!raw){status(feedback,"请先选择日期和时间。","error");return;}
+      const milliseconds=new Date(raw).getTime();
+      if(!Number.isFinite(milliseconds)){status(feedback,"日期时间无效，请重新选择。","error");return;}
+      status(feedback,"秒："+Math.floor(milliseconds/1000)+" · 毫秒："+milliseconds,"success");
+    });
+  }
+
+  const base64Input=$("base64-input");
+  if(base64Input){
+    const feedback=$("base64-status");
+    bind("base64-encode","click",()=>{
+      try{
+        const bytes=new TextEncoder().encode(base64Input.value);let binary="";
+        for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode(...bytes.subarray(i,i+0x8000));
+        base64Input.value=btoa(binary);status(feedback,"✓ UTF-8 Base64 编码完成。","success");
+      }catch(error){status(feedback,"编码失败："+error.message,"error");}
+    });
+    bind("base64-decode","click",()=>{
+      try{
+        const binary=atob(base64Input.value.replace(/\s+/g,""));
+        const bytes=Uint8Array.from(binary,char=>char.charCodeAt(0));
+        base64Input.value=new TextDecoder("utf-8",{fatal:true}).decode(bytes);
+        status(feedback,"✓ UTF-8 解码完成。","success");
+      }catch{status(feedback,"Base64 内容无效，或不是有效的 UTF-8 文本。","error");}
+    });
+    bind("base64-copy","click",()=>copy(base64Input.value,feedback));
+  }
+
+  const regexPattern=$("regex-pattern");
+  if(regexPattern){
+    const feedback=$("regex-status"),list=$("regex-matches");
+    const run=()=>{
+      list.replaceChildren();
+      const pattern=regexPattern.value,sample=$("regex-text").value;
+      if(!pattern||!sample){status(feedback,"输入正则表达式和测试文本后自动运行。");return;}
+      try{
+        const requested=$("regex-flags").value;
+        const flags=[...new Set(requested.replace(/g/g,"").split(""))].join("")+"g";
+        const expression=new RegExp(pattern,flags);
+        let match,total=0;
+        while((match=expression.exec(sample))&&total<200){
+          const item=document.createElement("li"),matched=document.createElement("code"),position=document.createElement("span");
+          matched.textContent=match[0]||"（空匹配）";position.textContent="位置 "+match.index;
+          item.append(matched,position);list.append(item);total++;
+          if(!match[0])expression.lastIndex++;
+        }
+        const capped=total===200&&expression.lastIndex<sample.length;
+        status(feedback,"✓ 匹配 "+total+" 处"+(capped?"（结果最多显示 200 条）":""),"success");
+      }catch(error){status(feedback,"正则表达式错误："+error.message,"error");}
+    };
+    [regexPattern,$("regex-flags"),$("regex-text")].forEach(el=>el&&el.addEventListener("input",run));
+    run();
+  }
+
+  const colorInput=$("color-input");
+  if(colorInput){
+    const feedback=$("color-status"),picker=$("color-picker");
+    const update=raw=>{
+      const value=raw.trim();let r,g,b,match;
+      if(/^#?[\da-f]{3}$/i.test(value)){
+        const hex=value.replace("#","");[r,g,b]=[...hex].map(ch=>parseInt(ch+ch,16));
+      }else if(/^#?[\da-f]{6}$/i.test(value)){
+        const hex=value.replace("#","");r=parseInt(hex.slice(0,2),16);g=parseInt(hex.slice(2,4),16);b=parseInt(hex.slice(4,6),16);
+      }else if((match=value.match(/^rgb\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*\)$/i))){
+        [r,g,b]=match.slice(1).map(Number);
+        if([r,g,b].some(channel=>channel>255)){status(feedback,"RGB 每个通道的范围是 0–255。","error");return;}
+      }else{status(feedback,"请输入 #RGB、#RRGGBB 或 rgb(r, g, b)。","error");return;}
+      const hex="#"+[r,g,b].map(channel=>channel.toString(16).padStart(2,"0")).join("").toUpperCase();
+      const red=r/255,green=g/255,blue=b/255,max=Math.max(red,green,blue),min=Math.min(red,green,blue),delta=max-min,light=(max+min)/2;
+      let hue=0,saturation=0;
+      if(delta){
+        saturation=delta/(1-Math.abs(2*light-1));
+        hue=(max===red?((green-blue)/delta)%6:max===green?(blue-red)/delta+2:(red-green)/delta+4)*60;
+        if(hue<0)hue+=360;
+      }
+      $("color-hex").textContent=hex;$("color-rgb").textContent=r+", "+g+", "+b;
+      $("color-hsl").textContent=Math.round(hue)+", "+Math.round(saturation*100)+"%, "+Math.round(light*100)+"%";
+      $("color-swatch").style.backgroundColor=hex;picker.value=hex.toLowerCase();
+      status(feedback,"✓ 颜色解析成功，点击色值可复制。","success");
+    };
+    colorInput.addEventListener("input",()=>update(colorInput.value));
+    picker.addEventListener("input",()=>{colorInput.value=picker.value.toUpperCase();update(colorInput.value);});
+    document.querySelectorAll("[data-copy-color]").forEach(button=>button.addEventListener("click",()=>copy($("color-"+button.dataset.copyColor).textContent,feedback)));
+    update(colorInput.value);
+  }
+
+  const markdownInput=$("markdown-input");
+  if(markdownInput){
+    const preview=$("markdown-preview"),feedback=$("markdown-status");
+    const escapeHTML=value=>value.replace(/[&<>"]/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[char]));
+    const inline=value=>{
+      const tokens=[];
+      const token=html=>{const key="\u0000"+tokens.length+"\u0000";tokens.push(html);return key;};
+      let text=value.replace(/\x60([^\x60]+)\x60/g,(_,code)=>token("<code>"+escapeHTML(code)+"</code>"));
+      text=text.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|mailto:[^\s)]+)\)/gi,(_,label,url)=>{
+        let safeURL="";
+        try{const parsed=new URL(url,location.href);if(["http:","https:","mailto:"].includes(parsed.protocol))safeURL=escapeHTML(url);}catch{}
+        return safeURL?token('<a href="'+safeURL+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(label)+'</a>'):escapeHTML(label);
+      });
+      text=escapeHTML(text).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/__(.+?)__/g,"<strong>$1</strong>")
+        .replace(/~~(.+?)~~/g,"<del>$1</del>").replace(/\*(.+?)\*/g,"<em>$1</em>").replace(/_(.+?)_/g,"<em>$1</em>");
+      return text.replace(/\u0000(\d+)\u0000/g,(_,index)=>tokens[Number(index)]);
+    };
+    const render=()=>{
+      const lines=markdownInput.value.replace(/\r\n?/g,"\n").split("\n"),output=[];
+      let paragraph=[],listType="",quote=[],codeLines=null,codeLanguage="";
+      const closeParagraph=()=>{if(paragraph.length){output.push("<p>"+paragraph.map(inline).join("<br>")+"</p>");paragraph=[];}};
+      const closeList=()=>{if(listType){output.push("</"+listType+">");listType="";}};
+      const closeQuote=()=>{if(quote.length){output.push("<blockquote><p>"+quote.map(inline).join("<br>")+"</p></blockquote>");quote=[];}};
+      for(const line of lines){
+        const fence=line.match(/^\s*\x60\x60\x60([\w-]*)\s*$/);
+        if(codeLines!==null){
+          if(fence){output.push("<pre><code"+(codeLanguage?' class="language-'+escapeHTML(codeLanguage)+'"':"")+">"+escapeHTML(codeLines.join("\n"))+"</code></pre>");codeLines=null;codeLanguage="";}
+          else codeLines.push(line);
+          continue;
+        }
+        if(fence){closeParagraph();closeList();closeQuote();codeLines=[];codeLanguage=fence[1]||"";continue;}
+        if(!line.trim()){closeParagraph();closeList();closeQuote();continue;}
+        const heading=line.match(/^(#{1,6})\s+(.+)$/);
+        if(heading){closeParagraph();closeList();closeQuote();const level=heading[1].length;output.push("<h"+level+">"+inline(heading[2])+"</h"+level+">");continue;}
+        if(/^\s*(---+|\*\*\*+|___+)\s*$/.test(line)){closeParagraph();closeList();closeQuote();output.push("<hr>");continue;}
+        const quoteLine=line.match(/^\s*>\s?(.*)$/);
+        if(quoteLine){closeParagraph();closeList();quote.push(quoteLine[1]);continue;}else closeQuote();
+        const unordered=line.match(/^\s*[-*+]\s+(.+)$/),ordered=line.match(/^\s*\d+[.)]\s+(.+)$/);
+        if(unordered||ordered){
+          closeParagraph();const nextType=unordered?"ul":"ol";if(listType&&listType!==nextType)closeList();
+          if(!listType){listType=nextType;output.push("<"+listType+">");}
+          output.push("<li>"+inline((unordered||ordered)[1])+"</li>");continue;
+        }
+        closeList();paragraph.push(line);
+      }
+      closeParagraph();closeList();closeQuote();
+      if(codeLines!==null)output.push("<pre><code>"+escapeHTML(codeLines.join("\n"))+"</code></pre>");
+      preview.innerHTML=output.join("")||'<p class="markdown-placeholder">预览会显示在这里。</p>';
+    };
+    markdownInput.addEventListener("input",render);
+    bind("markdown-copy","click",()=>copy(markdownInput.value,feedback));
+    bind("markdown-clear","click",()=>{markdownInput.value="";render();status(feedback,"已清空。","success");markdownInput.focus();});
+    render();
+  }
+
+  const grid=$("tools-grid");
+  if(grid){
+    const cards=[...grid.querySelectorAll("[data-tool-id]")],search=$("tools-search"),empty=$("tools-empty"),count=$("tools-result-count"),favoriteCount=$("tools-favorite-count");
+    const knownIDs=new Set(cards.map(card=>card.dataset.toolId));
+    let favorites=safeRead("xiessyy-tool-favorites").filter(id=>knownIDs.has(id));
+    let recent=safeRead("xiessyy-tool-recent").filter(id=>knownIDs.has(id));
+    let view="all",category="all";
+    const render=()=>{
+      const query=(search?.value||"").trim().toLocaleLowerCase();let visible=0;
+      cards.forEach(card=>{
+        const id=card.dataset.toolId,haystack=(card.innerText+" "+(card.dataset.toolKeywords||"")).toLocaleLowerCase();
+        const show=(!query||haystack.includes(query))&&(category==="all"||category===card.dataset.toolCategory)
+          &&(view!=="favorites"||favorites.includes(id))&&(view!=="recent"||recent.includes(id));
+        card.hidden=!show;if(show)visible++;
+        const button=card.querySelector(".tool-favorite");
+        if(button){const saved=favorites.includes(id);button.textContent=saved?"★":"☆";button.setAttribute("aria-pressed",String(saved));button.setAttribute("aria-label",saved?"取消收藏":"收藏工具");}
+      });
+      if(empty)empty.hidden=visible>0;
+      if(count)count.textContent="显示 "+visible+" / "+cards.length+" 个工具";
+      if(favoriteCount)favoriteCount.textContent=favorites.length;
+    };
+    cards.forEach(card=>{
+      const id=card.dataset.toolId,button=document.createElement("button");
+      button.type="button";button.className="tool-favorite";button.setAttribute("aria-pressed",String(favorites.includes(id)));
+      button.setAttribute("aria-label",favorites.includes(id)?"取消收藏":"收藏工具");
+      button.addEventListener("click",()=>{favorites=favorites.includes(id)?favorites.filter(item=>item!==id):[id,...favorites];safeWrite("xiessyy-tool-favorites",favorites);render();});
+      card.insertBefore(button,card.firstChild);
+      card.addEventListener("click",event=>{if(!event.target.closest(".tool-favorite"))rememberTool(id);});
+      card.addEventListener("keydown",()=>rememberTool(id));
+    });
+    document.querySelectorAll("[data-tool-view]").forEach(button=>button.addEventListener("click",()=>{
+      view=button.dataset.toolView;
+      document.querySelectorAll("[data-tool-view]").forEach(item=>item.setAttribute("aria-pressed",String(item===button)));
+      render();
+    }));
+    document.querySelectorAll("[data-tool-category]").forEach(button=>button.addEventListener("click",()=>{
+      category=button.dataset.toolCategory;
+      document.querySelectorAll("[data-tool-category]").forEach(item=>item.setAttribute("aria-pressed",String(item===button)));
+      render();
+    }));
+    if(search)search.addEventListener("input",render);
+    document.querySelectorAll("[data-tool-keyword]").forEach(button=>button.addEventListener("click",()=>{
+      if(search){search.value=button.dataset.toolKeyword;render();search.focus();}
+    }));
+    bind("tools-reset","click",()=>{
+      if(search)search.value="";view="all";category="all";
+      document.querySelectorAll("[data-tool-view]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.toolView==="all")));
+      document.querySelectorAll("[data-tool-category]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.toolCategory==="all")));
+      render();
+    });
+    document.addEventListener("keydown",event=>{
+      const active=document.activeElement,typing=active&&(active.matches("input,textarea,select")||active.isContentEditable);
+      if(event.key==="/"&&!typing&&!event.ctrlKey&&!event.metaKey&&!event.altKey){event.preventDefault();search?.focus();}
+    });
+    render();
+  }
 })();

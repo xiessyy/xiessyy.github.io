@@ -1529,3 +1529,40 @@ body.mimic-site{
   .mimic-site .mimic-outer{border-radius:18px}
 }
 @media(prefers-reduced-motion:reduce){.mimic-site .mimic-button,.mimic-site .mimic-primary{transition:none}}
+
+
+/* Layout repair: project cards are a vertical list; each card owns its own two-column layout. */
+.mimic-site .project-detail-list{
+  display:grid;grid-template-columns:minmax(0,1fr);gap:16px;width:100%;min-width:0;padding:12px 20px;
+}
+.mimic-site .project-detail{
+  display:grid;grid-template-columns:minmax(120px,150px) minmax(0,1fr);align-items:start;gap:24px;
+  width:100%;min-width:0;box-sizing:border-box;margin:0;padding:24px 26px;
+}
+.mimic-site .project-detail>div:last-child{min-width:0}
+.mimic-site .project-detail h2{font-size:23px;line-height:1.35}
+.mimic-site .project-detail p{max-width:72ch;line-height:1.85;overflow-wrap:anywhere}
+.mimic-site .project-detail .tech-tags{display:flex;flex-wrap:wrap;gap:7px}
+.mimic-site .project-detail .tech-tags span{max-width:100%;overflow-wrap:anywhere}
+.mimic-site .tool-detail-layout{width:min(720px,100%);min-width:0}
+.mimic-site .tool-detail-card{min-width:0;box-sizing:border-box}
+.mimic-site .tool-detail-card input,.mimic-site .tool-detail-card textarea{width:100%;max-width:100%;box-sizing:border-box}
+.mimic-site .markdown-workspace{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mimic-site .markdown-preview{min-width:0;overflow-wrap:anywhere}
+.mimic-site .markdown-preview pre{max-width:100%;overflow:auto}
+.mimic-site .markdown-preview blockquote{margin:10px 0;padding:8px 13px;border-left:3px solid var(--accent);background:var(--bg-soft)}
+.mimic-site .markdown-preview a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.mimic-site .markdown-preview pre code{display:block;padding:12px;white-space:pre;overflow:auto}
+.mimic-site .tool-feedback[data-state="error"]{color:#c65e72}
+.mimic-site .tool-feedback[data-state="success"]{color:#438b70}
+@media(max-width:820px){
+  .mimic-site .project-detail-list{grid-template-columns:minmax(0,1fr);padding:10px 0}
+  .mimic-site .project-detail{grid-template-columns:minmax(0,1fr);gap:10px;padding:19px}
+}
+@media(max-width:700px){
+  .mimic-site .markdown-workspace{grid-template-columns:minmax(0,1fr)}
+  .mimic-site .tool-detail-layout{width:100%}
+}
+
+/* Preserve the compact native colour picker beside the HEX/RGB text field. */
+.mimic-site .tool-detail-card .color-input-row input[type="color"]{width:48px;max-width:48px;flex:0 0 48px;height:42px;padding:3px}

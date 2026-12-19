@@ -119,14 +119,14 @@ button, input { font: inherit; }
 .browser-lines { display: flex; gap: 6px; margin-top: 25px; }
 .browser-lines span { width: 45px; height: 3px; background: var(--line); }
 .browser-lines span:first-child { background: var(--accent); width: 68px; }
-.art-terminal { padding: 22px 25px; background: #121a1d; color: #d8e2d7; }
-.terminal-head { display: flex; justify-content: space-between; padding-bottom: 15px; border-bottom: 1px solid #2a3837; color: #91a39a; font: 9px var(--mono); letter-spacing: .12em; }
-.terminal-head i { color: #b5e47b; font-style: normal; }
+.art-terminal { padding: 22px 25px; background: #121a1d; color: #e9ddd8; }
+.terminal-head { display: flex; justify-content: space-between; padding-bottom: 15px; border-bottom: 1px solid #2a3837; color: #b9a29b; font: 9px var(--mono); letter-spacing: .12em; }
+.terminal-head i { color: #ff927b; font-style: normal; }
 .terminal-code { padding-top: 36px; font: clamp(11px, 1.2vw, 14px)/2.4 var(--mono); }
-.terminal-code > span { padding-right: 14px; color: #60736b; }
-.terminal-code b { color: #c3ed7c; font-weight: 500; }
-.terminal-code em { color: #84968e; font-style: normal; }
-.terminal-code strong { color: #e2edc6; font-weight: 500; }
+.terminal-code > span { padding-right: 14px; color: #806e69; }
+.terminal-code b { color: #ff795f; font-weight: 500; }
+.terminal-code em { color: #b69b92; font-style: normal; }
+.terminal-code strong { color: #f0d9cc; font-weight: 500; }
 .project-caption { display: flex; justify-content: space-between; align-items: center; padding-top: 17px; }
 .project-index { color: var(--faint); font: 10px var(--mono); letter-spacing: .13em; }
 .project-caption h3 { margin: 5px 0 0; font-size: 19px; font-weight: 600; letter-spacing: -.03em; }

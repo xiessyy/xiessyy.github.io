@@ -1,0 +1,27 @@
+---
+layout: default
+title: 时间戳转换
+permalink: /tools/timestamp/
+description: Unix 时间戳与本地日期时间互转，自动识别秒和毫秒。
+---
+<section class="tool-detail-intro">
+  <a class="tool-back-link" href="{{ '/tools/' | relative_url }}">← 返回工具箱</a>
+  <p class="eyebrow"><span class="status-dot"></span> THE TOOL SHED <span class="eyebrow-sep">/</span> TIMESTAMP</p>
+  <h1>时间戳转换<span class="heading-period">.</span></h1>
+  <p class="page-lead">Unix 时间戳与本地日期时间互转，自动识别秒和毫秒。</p>
+</section>
+<section class="tool-detail-layout" aria-label="时间戳转换">
+<article class="tool-card tool-detail-card" data-tool-id="timestamp" data-tool-category="time" data-tool-keywords="时间戳 日期 时间 Unix 秒 毫秒">
+    <div class="tool-card-heading"><div><p class="eyebrow">04 / TIME</p><h2>时间戳转换</h2></div><span class="tool-symbol">◷</span></div>
+    <p class="tool-description">Unix 时间戳与本地日期时间互转，自动识别秒和毫秒。</p>
+    <label class="tool-label" for="timestamp-input">Unix 时间戳</label>
+    <input class="tool-input" id="timestamp-input" inputmode="numeric" placeholder="例如 1735689600">
+    <div class="tool-actions"><button class="tool-button tool-button-primary" id="timestamp-to-date" type="button">转为日期</button><button class="tool-button" id="timestamp-now" type="button">填入当前时间</button></div>
+    <label class="tool-label" for="date-input">本地日期时间</label>
+    <input class="tool-input" id="date-input" type="datetime-local">
+    <button class="tool-button" id="date-to-timestamp" type="button">转为时间戳</button>
+    <p class="tool-feedback" id="timestamp-status" role="status" aria-live="polite">结果会按当前设备的本地时区显示。</p>
+  </article>
+</section>
+<section class="tools-note tool-detail-note"><p class="eyebrow">LOCAL-FIRST</p><h2>内容只在你的设备上处理。</h2><p>这个工具不调用本站后台，不会把输入内容发送给第三方。<a href="{{ '/tools/' | relative_url }}">返回工具箱，继续使用其他工具。</a></p></section>
+<script src="{{ '/assets/js/tools.js' | relative_url }}" defer></script>

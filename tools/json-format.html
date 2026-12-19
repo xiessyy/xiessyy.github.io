@@ -1,0 +1,24 @@
+---
+layout: default
+title: JSON 格式化
+permalink: /tools/json-format/
+description: 格式化、压缩或校验 JSON。错误信息会尽量指出问题位置。
+---
+<section class="tool-detail-intro">
+  <a class="tool-back-link" href="{{ '/tools/' | relative_url }}">← 返回工具箱</a>
+  <p class="eyebrow"><span class="status-dot"></span> THE TOOL SHED <span class="eyebrow-sep">/</span> JSON-FORMAT</p>
+  <h1>JSON 格式化<span class="heading-period">.</span></h1>
+  <p class="page-lead">格式化、压缩或校验 JSON。错误信息会尽量指出问题位置。</p>
+</section>
+<section class="tool-detail-layout" aria-label="JSON 格式化">
+<article class="tool-card tool-detail-card" data-tool-id="json-format" data-tool-category="dev" data-tool-keywords="JSON 格式化 压缩 校验 开发 数据">
+    <div class="tool-card-heading"><div><p class="eyebrow">02 / DATA</p><h2>JSON 格式化</h2></div><span class="tool-symbol">{ }</span></div>
+    <p class="tool-description">格式化、压缩或校验 JSON。错误信息会尽量指出问题位置。</p>
+    <label class="tool-label" for="json-input">JSON 内容</label>
+    <textarea id="json-input" class="tool-textarea" rows="7" spellcheck="false" placeholder='{"hello":"world"}'></textarea>
+    <div class="tool-actions"><button class="tool-button tool-button-primary" id="json-format" type="button">格式化</button><button class="tool-button" id="json-minify" type="button">压缩</button><button class="tool-button" id="json-copy" type="button">复制结果</button></div>
+    <p class="tool-feedback" id="json-status" role="status" aria-live="polite">内容只在本地处理。</p>
+  </article>
+</section>
+<section class="tools-note tool-detail-note"><p class="eyebrow">LOCAL-FIRST</p><h2>内容只在你的设备上处理。</h2><p>这个工具不调用本站后台，不会把输入内容发送给第三方。<a href="{{ '/tools/' | relative_url }}">返回工具箱，继续使用其他工具。</a></p></section>
+<script src="{{ '/assets/js/tools.js' | relative_url }}" defer></script>

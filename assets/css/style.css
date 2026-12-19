@@ -1415,3 +1415,36 @@ body.mimic-site{margin:0;background:var(--bg);color:var(--ink);font-family:-appl
  .mimic-site{background-image:radial-gradient(ellipse at 0% 0%,rgba(255,151,125,.10),transparent 40%),radial-gradient(ellipse at 100% 12%,rgba(132,139,245,.10),transparent 42%)}
 }
 @media(prefers-reduced-motion:reduce){.mimic-site .mimic-primary,.mimic-site .search-box button{transition:none}}
+
+
+/* Pastel canvas: a quiet four-colour gradient behind the shared neumorphic surface. */
+:root:not([data-theme="dark"]) body.mimic-site{
+  background-color:#f7f8fb;
+  background-image:
+    radial-gradient(ellipse 58% 48% at 4% 4%,rgba(255,205,224,.62) 0%,rgba(255,205,224,0) 100%),
+    radial-gradient(ellipse 54% 52% at 96% 8%,rgba(205,239,218,.58) 0%,rgba(205,239,218,0) 100%),
+    radial-gradient(ellipse 58% 52% at 8% 96%,rgba(202,224,255,.58) 0%,rgba(202,224,255,0) 100%),
+    radial-gradient(ellipse 58% 54% at 96% 94%,rgba(226,211,255,.58) 0%,rgba(226,211,255,0) 100%),
+    linear-gradient(135deg,#fffafd 0%,#f8fcfa 38%,#f7faff 68%,#fcf9ff 100%);
+  background-attachment:fixed;
+  background-repeat:no-repeat;
+  background-size:cover;
+}
+:root:not([data-theme="dark"]) .site-header{
+  background:rgba(250,251,255,.76);
+  border-bottom-color:rgba(196,204,222,.48);
+}
+:root:not([data-theme="dark"]) .site-shell{
+  background:transparent;
+}
+@media(max-width:700px){
+  :root:not([data-theme="dark"]) body.mimic-site{
+    background-attachment:scroll;
+    background-image:
+      radial-gradient(ellipse 100% 34% at 0% 0%,rgba(255,205,224,.55),transparent 100%),
+      radial-gradient(ellipse 100% 34% at 100% 24%,rgba(205,239,218,.48),transparent 100%),
+      radial-gradient(ellipse 100% 40% at 0% 72%,rgba(202,224,255,.48),transparent 100%),
+      radial-gradient(ellipse 100% 34% at 100% 100%,rgba(226,211,255,.52),transparent 100%),
+      linear-gradient(145deg,#fffafd,#f8fcfa 42%,#f7faff 72%,#fcf9ff);
+  }
+}

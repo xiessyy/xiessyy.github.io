@@ -132,6 +132,8 @@
       notify(next === "dark" ? "切换到夜间模式。" : "切换到日间模式。");
     } else if (action === "surprise") {
       drawTask();
+    } else if (action === "playground") {
+      window.location.href = "/playground/";
     }
   });
 

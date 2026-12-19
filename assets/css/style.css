@@ -1566,3 +1566,165 @@ body.mimic-site{
 
 /* Preserve the compact native colour picker beside the HEX/RGB text field. */
 .mimic-site .tool-detail-card .color-input-row input[type="color"]{width:48px;max-width:48px;flex:0 0 48px;height:42px;padding:3px}
+
+
+/* Pastel glass + soft neumorphism: one coherent material language across the site. */
+:root{
+  --bg:#f5f5fa;
+  --bg-raised:rgba(255,255,255,.78);
+  --bg-soft:rgba(255,255,255,.58);
+  --line:rgba(145,158,190,.30);
+  --neu-shadow:rgba(128,143,177,.25);
+  --neu-highlight:rgba(255,255,255,.96);
+  --neu-out:8px 9px 22px rgba(137,151,184,.22),-7px -7px 20px rgba(255,255,255,.82);
+  --neu-out-sm:4px 5px 12px rgba(137,151,184,.20),-4px -4px 12px rgba(255,255,255,.88);
+  --neu-in:inset 4px 5px 12px rgba(137,151,184,.18),inset -4px -4px 12px rgba(255,255,255,.88);
+}
+:root[data-theme="dark"]{
+  --bg:#222633;--bg-raised:rgba(43,49,66,.88);--bg-soft:rgba(43,49,66,.68);
+  --line:rgba(153,164,194,.19);--neu-shadow:rgba(12,16,27,.48);--neu-highlight:rgba(67,76,99,.42);
+  --neu-out:8px 9px 22px rgba(12,16,27,.42),-7px -7px 20px rgba(67,76,99,.30);
+  --neu-out-sm:4px 5px 12px rgba(12,16,27,.38),-4px -4px 12px rgba(67,76,99,.27);
+  --neu-in:inset 4px 5px 12px rgba(12,16,27,.38),inset -4px -4px 12px rgba(67,76,99,.27);
+}
+body.mimic-site{
+  background-image:
+    radial-gradient(ellipse 58rem 42rem at -8% -10%,rgba(255,181,211,.66),transparent 68%),
+    radial-gradient(ellipse 54rem 42rem at 108% -8%,rgba(172,224,190,.64),transparent 68%),
+    radial-gradient(ellipse 62rem 48rem at -10% 92%,rgba(166,199,250,.66),transparent 68%),
+    radial-gradient(ellipse 58rem 48rem at 108% 100%,rgba(207,180,246,.65),transparent 68%),
+    linear-gradient(135deg,#fff7fb 0%,#f2fbf5 36%,#f1f6ff 70%,#faf4ff 100%);
+  background-attachment:fixed;
+}
+:root[data-theme="dark"] body.mimic-site{
+  background-image:
+    radial-gradient(ellipse 58rem 42rem at -8% -10%,rgba(143,76,112,.28),transparent 68%),
+    radial-gradient(ellipse 54rem 42rem at 108% -8%,rgba(67,128,88,.25),transparent 68%),
+    radial-gradient(ellipse 62rem 48rem at -10% 92%,rgba(66,103,166,.29),transparent 68%),
+    radial-gradient(ellipse 58rem 48rem at 108% 100%,rgba(121,83,167,.28),transparent 68%),
+    linear-gradient(135deg,#242735 0%,#222a2b 38%,#222936 70%,#292536 100%);
+}
+.mimic-site .site-header{
+  background:rgba(255,255,255,.56);
+  border-bottom:1px solid rgba(255,255,255,.68);
+  backdrop-filter:blur(22px) saturate(145%);
+  -webkit-backdrop-filter:blur(22px) saturate(145%);
+}
+:root[data-theme="dark"] .mimic-site .site-header{
+  background:rgba(31,36,50,.66);border-bottom-color:rgba(255,255,255,.09);
+}
+.mimic-site .page-intro,
+.mimic-site .tools-toolbar,
+.mimic-site .tool-directory-card,
+.mimic-site .tool-detail-card,
+.mimic-site .tool-detail-note,
+.mimic-site .project-detail,
+.mimic-site .about-grid,
+.mimic-site .article-header,
+.mimic-site .article-body,
+.mimic-site .article-toc,
+.mimic-site .comments,
+.mimic-site .taxonomy-card,
+.mimic-site .home-tabs-panel,
+.mimic-site .home-topic-panel,
+.mimic-site .home-recent-panel,
+.mimic-site .home-tools-panel,
+.mimic-site .home-play-card,
+.mimic-site .site-context-menu,
+.mimic-site .site-toast{
+  border:1px solid rgba(255,255,255,.70);
+  border-radius:24px;
+  background:var(--bg-raised);
+  box-shadow:var(--neu-out),inset 1px 1px 0 rgba(255,255,255,.52);
+  backdrop-filter:blur(18px) saturate(135%);
+  -webkit-backdrop-filter:blur(18px) saturate(135%);
+}
+:root[data-theme="dark"] .mimic-site .page-intro,
+:root[data-theme="dark"] .mimic-site .tools-toolbar,
+:root[data-theme="dark"] .mimic-site .tool-directory-card,
+:root[data-theme="dark"] .mimic-site .tool-detail-card,
+:root[data-theme="dark"] .mimic-site .tool-detail-note,
+:root[data-theme="dark"] .mimic-site .project-detail,
+:root[data-theme="dark"] .mimic-site .about-grid,
+:root[data-theme="dark"] .mimic-site .article-header,
+:root[data-theme="dark"] .mimic-site .article-body,
+:root[data-theme="dark"] .mimic-site .article-toc,
+:root[data-theme="dark"] .mimic-site .comments,
+:root[data-theme="dark"] .mimic-site .taxonomy-card,
+:root[data-theme="dark"] .mimic-site .home-tabs-panel,
+:root[data-theme="dark"] .mimic-site .home-topic-panel,
+:root[data-theme="dark"] .mimic-site .home-recent-panel,
+:root[data-theme="dark"] .mimic-site .home-tools-panel,
+:root[data-theme="dark"] .mimic-site .home-play-card,
+:root[data-theme="dark"] .mimic-site .site-context-menu,
+:root[data-theme="dark"] .mimic-site .site-toast{
+  border-color:rgba(255,255,255,.10);
+  box-shadow:var(--neu-out),inset 1px 1px 0 rgba(255,255,255,.035);
+}
+.mimic-site .tool-directory-card{
+  position:relative;overflow:hidden;min-height:250px;padding:23px;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.mimic-site .tool-directory-card:hover{transform:translateY(-4px);box-shadow:10px 13px 28px rgba(137,151,184,.24),-7px -7px 20px rgba(255,255,255,.82)}
+.mimic-site .tool-favorite{
+  top:17px;right:17px;z-index:5;width:38px;height:38px;
+  border:1px solid rgba(255,255,255,.78);border-radius:14px;
+  background:rgba(255,255,255,.60);box-shadow:var(--neu-out-sm);
+  color:var(--muted);font-size:20px;line-height:1;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  cursor:pointer;pointer-events:auto;
+}
+.mimic-site .tool-favorite:hover{color:var(--accent);transform:translateY(-1px)}
+.mimic-site .tool-favorite[aria-pressed="true"]{
+  color:#fff;background:linear-gradient(135deg,#e9aeca 0%,#a9cdb5 42%,#9ebce8 72%,#b9a7e8 100%);
+  border-color:rgba(255,255,255,.82);box-shadow:0 5px 15px rgba(142,151,187,.25);
+}
+.mimic-site .tool-open-link{position:relative;z-index:1}
+.mimic-site .tools-filters .filter-chip,
+.mimic-site .tools-tabs .tools-tab,
+.mimic-site .tools-keywords button,
+.mimic-site .tools-empty button{
+  min-height:36px;padding:8px 14px;border:1px solid rgba(255,255,255,.66);
+  border-radius:999px;background:rgba(255,255,255,.50);
+  box-shadow:var(--neu-out-sm);color:var(--muted);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  transition:box-shadow .18s,transform .18s,color .18s,background .18s;
+}
+.mimic-site .tools-filters .filter-chip:hover,
+.mimic-site .tools-tabs .tools-tab:hover,
+.mimic-site .tools-keywords button:hover{transform:translateY(-1px);color:var(--accent)}
+.mimic-site .tools-filters .filter-chip[aria-pressed="true"],
+.mimic-site .tools-tabs .tools-tab[aria-pressed="true"]{
+  color:var(--accent);background:rgba(255,255,255,.78);box-shadow:var(--neu-in);
+}
+.mimic-site .tools-search{min-height:52px;padding:0 17px;border:1px solid rgba(255,255,255,.74);border-radius:17px;background:rgba(255,255,255,.48);box-shadow:var(--neu-in)}
+.mimic-site .tool-detail-card input,
+.mimic-site .tool-detail-card textarea,
+.mimic-site .tool-detail-card select,
+.mimic-site .tool-textarea,
+.mimic-site .tool-input{
+  border-radius:15px;border:1px solid rgba(255,255,255,.62);
+  background:rgba(255,255,255,.52);box-shadow:var(--neu-in);
+}
+.mimic-site .tool-detail-card button:not(.tool-favorite),
+.mimic-site .tool-button{
+  min-height:39px;padding:8px 15px;border:1px solid rgba(255,255,255,.72);
+  border-radius:13px;background:rgba(255,255,255,.62);box-shadow:var(--neu-out-sm);
+}
+.mimic-site .tool-detail-card button:active,
+.mimic-site .tool-button:active{box-shadow:var(--neu-in)}
+.mimic-site .tool-detail-card .button-primary,
+.mimic-site .tool-detail-card .tool-button-primary{
+  border-color:rgba(255,255,255,.65);border-radius:14px;
+  background:var(--gradient-action);color:#fff;
+}
+.mimic-site .project-detail{padding:27px 30px}
+.mimic-site .project-detail .tech-tags span{padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.45)}
+.mimic-site .page-intro{padding:28px 32px}
+.mimic-site .site-context-menu{padding:13px}
+@media(max-width:700px){
+  .mimic-site .page-intro{padding:21px}
+  .mimic-site .tool-directory-card{min-height:225px;padding:18px}
+  .mimic-site .project-detail{padding:19px}
+}
+@media(prefers-reduced-motion:reduce){.mimic-site .tool-directory-card,.mimic-site .tool-favorite,.mimic-site .tools-filters .filter-chip,.mimic-site .tools-tabs .tools-tab{transition:none}}

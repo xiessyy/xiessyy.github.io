@@ -6,67 +6,48 @@
 {% assign page_title = page.title | default: site.title %}
 {% assign meta_description = page.description | default: page.excerpt | default: site.description | strip_html | normalize_whitespace %}
 {% assign canonical_url = page.url | replace: 'index.html', '' | absolute_url %}
-<title>{% if page.title and page.title != "首页" %}{{ page_title | escape }} — {{ site.title | escape }}{% else %}{{ site.title | escape }} — Personal Log{% endif %}</title>
+<title>{% if page.title and page.title != "首页" %}{{ page_title | escape }} — {{ site.title | escape }}{% else %}{{ site.title | escape }} — Personal Space{% endif %}</title>
 <meta name="description" content="{{ meta_description | escape }}">
 <meta name="author" content="{{ site.author | escape }}">
-<meta name="theme-color" content="#f4f6fa">
+<meta name="theme-color" content="#ebecf0">
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="{% if page.noindex %}noindex,follow{% else %}index,follow{% endif %}">
 <link rel="canonical" href="{{ canonical_url }}">
-<link rel="icon" type="image/svg+xml" href="{{ '/favicon.svg' | relative_url }}?v=4">
-<link rel="icon" href="{{ '/favicon.ico' | relative_url }}?v=4" sizes="16x16" type="image/x-icon">
+<link rel="icon" type="image/svg+xml" href="{{ '/favicon.svg' | relative_url }}?v=5">
+<link rel="icon" href="{{ '/favicon.ico' | relative_url }}?v=5" sizes="16x16" type="image/x-icon">
 <link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }}" href="{{ '/feed.xml' | absolute_url }}">
 <meta property="og:site_name" content="{{ site.title | escape }}"><meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="{{ page_title | escape }}"><meta property="og:description" content="{{ meta_description | escape }}"><meta property="og:url" content="{{ canonical_url }}">
 <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}"><meta name="twitter:card" content="summary">
+<script>try{const t=localStorage.getItem('xiessyy-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"{% if page.layout == 'post' %}BlogPosting{% else %}WebSite{% endif %}","name":{{ page_title | jsonify }},"headline":{{ page_title | jsonify }},"description":{{ meta_description | jsonify }},"url":{{ canonical_url | jsonify }},"inLanguage":"zh-CN","author":{"@type":"Person","name":{{ site.author | jsonify }}}{% if page.layout == 'post' %},"datePublished":{{ page.date | date_to_xmlschema | jsonify }},"dateModified":{{ page.last_modified_at | default: page.date | date_to_xmlschema | jsonify }}{% endif %}}</script>
 <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
 <script src="{{ '/assets/js/playful.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}" defer></script>
-<script src="{{ '/assets/js/workspace-shell.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}" defer></script>
+<script src="{{ '/assets/js/mimic-ui.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}" defer></script>
 </head>
-<body class="workspace-site">
+<body class="mimic-site">
 <a class="skip-link" href="#main-content">跳到正文</a>
-<aside class="workspace-sidebar" id="workspace-sidebar" aria-label="网站导航">
-  <a class="workspace-brand" href="{{ '/' | relative_url }}" aria-label="XIESSYY 首页">
-    <span class="workspace-brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 9h8l24 30h-8L8 9Zm24 0h8L16 39H8L32 9Z"/></svg></span>
-    <span><strong>XIESSYY</strong><small>PERSONAL WORKSPACE</small></span>
-  </a>
-  <div class="workspace-side-caption">工作空间</div>
-  <nav class="workspace-nav" aria-label="主要栏目">
-    <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}><span class="workspace-nav-icon">⌂</span><span>首页</span></a>
-    <a href="{{ '/archive/' | relative_url }}"{% if page.url contains '/archive' or page.layout == 'post' %} aria-current="page"{% endif %}><span class="workspace-nav-icon">▤</span><span>文章与笔记</span></a>
-    <a href="{{ '/tools/' | relative_url }}"{% if page.url contains '/tools' %} aria-current="page"{% endif %}><span class="workspace-nav-icon">⌘</span><span>工具箱</span></a>
-    <a href="{{ '/projects/' | relative_url }}"{% if page.url contains '/projects' %} aria-current="page"{% endif %}><span class="workspace-nav-icon">▧</span><span>项目展示</span></a>
-    <a href="{{ '/playground/' | relative_url }}"{% if page.url contains '/playground' %} aria-current="page"{% endif %}><span class="workspace-nav-icon">✳</span><span>互动实验室</span></a>
-  </nav>
-  <div class="workspace-side-caption workspace-category-caption">内容分类</div>
-  <nav class="workspace-category-nav" aria-label="文章分类">
-    {% for category in site.data.categories %}
-    <a href="{{ '/archive/' | relative_url }}#topic-{{ category.slug }}"><span class="category-dot category-dot-{{ forloop.index }}"></span>{{ category.name }}</a>
-    {% endfor %}
-  </nav>
-  <div class="workspace-sidebar-spacer"></div>
-  <div class="workspace-sidebar-card">
-    <div class="workspace-sidebar-card-head"><span>PERSONAL LOG</span><span class="workspace-live-dot"></span></div>
-    <strong>保持好奇，继续创造。</strong>
-    <p>记录想法，也把想法做出来。</p>
-    <a href="{{ '/about/' | relative_url }}">关于这个空间 <span>↗</span></a>
-  </div>
-  <a class="workspace-about-link" href="{{ '/about/' | relative_url }}"><span>◉</span> 关于 / 联系</a>
-</aside>
-<div class="workspace-scrim" data-sidebar-close></div>
-<header class="workspace-topbar">
-  <div class="workspace-topbar-main">
-    <button class="workspace-menu-toggle" type="button" data-sidebar-toggle aria-label="打开导航" aria-expanded="false">☰</button>
-    <div class="workspace-breadcrumb"><span>XIESSYY</span><i>/</i><strong>{% if page.title == '首页' or page.url == '/' %}概览{% else %}{{ page.title | default: '页面' | escape }}{% endif %}</strong></div>
-    <div class="workspace-top-actions">
-      <a class="workspace-search-link" href="{{ '/search/' | relative_url }}"><span>⌕</span><span>搜索内容</span><kbd>/</kbd></a>
-      <button class="workspace-theme-toggle" type="button" data-theme-toggle aria-label="切换明暗主题">◐</button>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-brand" href="{{ '/' | relative_url }}" aria-label="XIESSYY 首页">
+      <span class="site-brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 9h8l24 30h-8L8 9Zm24 0h8L16 39H8L32 9Z"/></svg></span>
+      <span class="site-brand-copy"><strong>XIESSYY</strong><small>PERSONAL SPACE</small></span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>首页</a>
+      <a href="{{ '/archive/' | relative_url }}"{% if page.url contains '/archive' or page.layout == 'post' %} aria-current="page"{% endif %}>文章</a>
+      <a href="{{ '/tools/' | relative_url }}"{% if page.url contains '/tools' %} aria-current="page"{% endif %}>工具</a>
+      <a href="{{ '/projects/' | relative_url }}"{% if page.url contains '/projects' %} aria-current="page"{% endif %}>项目</a>
+      <a href="{{ '/playground/' | relative_url }}"{% if page.url contains '/playground' %} aria-current="page"{% endif %}>实验室</a>
+      <a href="{{ '/about/' | relative_url }}"{% if page.url contains '/about' %} aria-current="page"{% endif %}>关于</a>
+    </nav>
+    <div class="site-header-actions">
+      <a class="site-search-button mimic-button" href="{{ '/search/' | relative_url }}" aria-label="站内搜索">⌕</a>
+      <button class="theme-toggle mimic-button" type="button" data-theme-toggle aria-label="切换明暗主题">☼</button>
     </div>
   </div>
-  <div class="workspace-announcement"><span class="announcement-mark">✦</span><span>欢迎来到 XIESSYY 个人数字空间</span><span class="announcement-divider">·</span><span>文章、工具与项目持续更新</span><a href="{{ '/about/' | relative_url }}">了解本站 ↗</a></div>
 </header>
-<main id="main-content" class="shell main-content">
+<main id="main-content" class="site-shell">
 {{ content }}
 </main>
 <div class="site-context-menu" id="site-context-menu" role="menu" aria-label="网站快捷菜单" hidden>
@@ -82,5 +63,11 @@
   <p class="context-menu-foot">A LITTLE SHORTCUT, JUST FOR YOU.</p>
 </div>
 <div class="site-toast" id="site-toast" role="status" aria-live="polite"></div>
-<footer class="site-footer"><div class="shell footer-inner"><a class="footer-brand" href="{{ '/' | relative_url }}">XIESSYY<span>/</span></a><p>保持好奇，持续构建。<span class="footer-copy">© {{ site.time | date: "%Y" }} {{ site.author | escape }}</span></p><a class="back-top" href="#main-content">BACK TO TOP ↑</a></div></footer>
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <a class="footer-brand" href="{{ '/' | relative_url }}">XIESSYY<span>✳</span></a>
+    <p>保持好奇，持续创造。<span>© {{ site.time | date: "%Y" }} {{ site.author | escape }}</span></p>
+    <a class="back-top" href="#main-content">回到顶部 ↑</a>
+  </div>
+</footer>
 </body></html>

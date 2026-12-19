@@ -3,105 +3,103 @@ layout: default
 title: 首页
 description: XIESSYY 的个人数字空间。记录技术、分享工具、展示项目，也收集日常灵感。
 ---
-
-<section class="home-hero">
-  <div class="home-hero-copy">
-    <p class="eyebrow"><span class="status-dot"></span> XIESSYY / PERSONAL DIGITAL SPACE</p>
-    <h1>把好奇心，<br><em>变成作品。</em></h1>
-    <p class="home-intro">这里是我的互联网小据点。写技术笔记，做实用工具，记录那些从想法到实现的过程。</p>
-    <div class="home-hero-actions">
-      <a class="home-primary-link" href="{{ '/archive/' | relative_url }}">从文章开始 <span>↗</span></a>
-      <a class="home-secondary-link" href="{{ '/about/' | relative_url }}">认识这个站点</a>
-    </div>
-    <div class="home-hero-meta"><span>LEARN / BUILD / SHARE</span><span>EST. 2026</span></div>
+<section class="mimic-profile mimic-outer" aria-label="个人介绍">
+  <div class="profile-avatar-wrap">
+    <div class="profile-avatar mimic-outer"><span>X</span><i>✳</i></div>
+    <span class="profile-online"><i></i> ONLINE</span>
   </div>
-  <aside class="home-identity" aria-label="站点介绍">
-    <div class="identity-top"><span>INDEPENDENT WEB SPACE</span><span>NO. 001</span></div>
-    <div class="identity-monogram">X<span>.</span></div>
-    <div class="identity-caption"><strong>XIESSYY</strong><span>一个持续生长的个人网站</span></div>
-    <div class="identity-bottom"><span>NOTES, TOOLS & SIDE PROJECTS</span><span>↗</span></div>
-  </aside>
+  <div class="profile-copy">
+    <p class="mimic-kicker">A LITTLE CORNER OF THE INTERNET</p>
+    <p class="profile-greeting" data-greeting>你好，欢迎来访。</p>
+    <h1>这里是 <strong>XIESSYY</strong><span class="profile-period">.</span></h1>
+    <p class="profile-description">一个持续生长的个人空间。记录技术折腾、分享顺手工具，也把脑海里的小想法慢慢做成作品。</p>
+    <div class="profile-pills"><span class="mimic-pill">LEARN</span><span class="mimic-pill">BUILD</span><span class="mimic-pill">SHARE</span></div>
+  </div>
+  <div class="profile-clock-wrap">
+    <div class="mimic-clock mimic-outer" aria-label="本地时间">
+      <span class="clock-mark mark-12"></span><span class="clock-mark mark-3"></span><span class="clock-mark mark-6"></span><span class="clock-mark mark-9"></span>
+      <i class="clock-hand clock-hour" data-clock-hour></i><i class="clock-hand clock-minute" data-clock-minute></i><i class="clock-hand clock-second" data-clock-second></i><b class="clock-center"></b>
+    </div>
+    <time class="clock-digital" data-clock-digital>--:--:--</time>
+    <span class="clock-caption">YOUR LOCAL TIME</span>
+  </div>
 </section>
 
-<nav class="home-shortcuts" aria-label="快速入口">
-  <a href="{{ '/archive/' | relative_url }}"><span class="shortcut-icon">↳</span><span><b>文章</b><small>NOTES & IDEAS</small></span><i>↗</i></a>
-  <a href="{{ '/tools/' | relative_url }}"><span class="shortcut-icon">⌘</span><span><b>工具箱</b><small>USEFUL UTILITIES</small></span><i>↗</i></a>
-  <a href="{{ '/projects/' | relative_url }}"><span class="shortcut-icon">▧</span><span><b>项目</b><small>THINGS I BUILD</small></span><i>↗</i></a>
-  <a href="{{ '/playground/' | relative_url }}"><span class="shortcut-icon">✳</span><span><b>实验室</b><small>PLAY & EXPERIMENT</small></span><i>↗</i></a>
-</nav>
-
-<div class="home-dashboard">
-  <section class="home-feed">
-    <div class="home-section-head">
-      <div><p class="eyebrow">01 / THE LATEST</p><h2>最近更新<span>.</span></h2></div>
-      <a href="{{ '/archive/' | relative_url }}">全部文章 <b>↗</b></a>
-    </div>
-    {% if site.posts.size == 0 %}
-      <div class="home-empty">第一篇记录正在路上。</div>
-    {% else %}
-      <div class="home-article-list">
-        {% for post in site.posts limit:5 %}
-        <article class="home-article-row">
-          <time datetime="{{ post.date | date_to_xmlschema }}"><b>{{ post.date | date: "%d" }}</b><span>{{ post.date | date: "%Y.%m" }}</span></time>
-          <div class="home-article-copy">
-            <div class="home-article-meta">{% if post.categories.first %}<span>{{ post.categories.first }}</span>{% endif %}<span>{{ post.content | number_of_words }} WORDS</span></div>
-            <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
-            {% if post.description %}<p>{{ post.description | escape | truncate: 100 }}</p>{% elsif post.excerpt %}<p>{{ post.excerpt | strip_html | normalize_whitespace | truncate: 100 }}</p>{% endif %}
+<section class="home-main-grid">
+  <div class="home-main-column">
+    <section class="home-tabs-panel mimic-outer">
+      <div class="mimic-tabs" role="tablist" aria-label="主页信息">
+        <button type="button" role="tab" id="home-tab-about" aria-controls="home-panel-about" aria-selected="true" data-home-tab="about">关于</button>
+        <button type="button" role="tab" id="home-tab-stack" aria-controls="home-panel-stack" aria-selected="false" data-home-tab="stack">信息</button>
+        <button type="button" role="tab" id="home-tab-links" aria-controls="home-panel-links" aria-selected="false" data-home-tab="links">入口</button>
+        <span class="mimic-tab-indicator" aria-hidden="true"></span>
+      </div>
+      <div class="home-tab-content">
+        <section id="home-panel-about" role="tabpanel" aria-labelledby="home-tab-about" data-home-panel="about">
+          <p class="mimic-kicker">ABOUT THIS SPACE</p>
+          <h2>把好奇心，变成作品。</h2>
+          <p>我喜欢研究电脑、网站和各种数字工具。这里既是公开的技术笔记，也是一个不断试验的个人空间。做过的项目、踩过的坑、觉得有趣的东西，都会慢慢收集在这里。</p>
+          <a class="mimic-text-link" href="{{ '/about/' | relative_url }}">多了解一点 <span>↗</span></a>
+        </section>
+        <section id="home-panel-stack" role="tabpanel" aria-labelledby="home-tab-stack" data-home-panel="stack" hidden>
+          <p class="mimic-kicker">BUILT WITH</p>
+          <h2>轻量，但认真对待每个细节。</h2>
+          <div class="stack-pills"><span>Jekyll</span><span>HTML / CSS / JS</span><span>Cloudflare Pages</span><span>Workers</span><span>D1</span><span>GitHub</span></div>
+          <p>尽量让页面快速、简单、易维护。小工具优先在浏览器本地运行，评论服务独立维护。</p>
+        </section>
+        <section id="home-panel-links" role="tabpanel" aria-labelledby="home-tab-links" data-home-panel="links" hidden>
+          <p class="mimic-kicker">QUICK ACCESS</p>
+          <h2>想从哪里开始？</h2>
+          <div class="home-entry-grid">
+            <a href="{{ '/archive/' | relative_url }}">阅读文章 <span>↗</span></a>
+            <a href="{{ '/tools/' | relative_url }}">使用工具 <span>↗</span></a>
+            <a href="{{ '/projects/' | relative_url }}">查看项目 <span>↗</span></a>
+            <a href="{{ '/playground/' | relative_url }}">去玩一玩 <span>↗</span></a>
           </div>
-          <a class="home-row-arrow" href="{{ post.url | relative_url }}" aria-label="阅读{{ post.title | escape }}">↗</a>
-        </article>
+        </section>
+      </div>
+    </section>
+    <section class="home-topic-panel mimic-outer">
+      <div class="mimic-section-heading"><div><p class="mimic-kicker">EXPLORE THE SPACE</p><h2>在这里逛逛</h2></div><span class="mimic-heading-icon">✳</span></div>
+      <div class="home-topic-list">
+        {% for category in site.data.categories %}
+        <a href="{{ '/archive/' | relative_url }}#topic-{{ category.slug }}"><span class="topic-index">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span><span class="topic-name">{{ category.name }}</span><span class="topic-en">{{ category.en }}</span><b>↗</b></a>
         {% endfor %}
       </div>
-    {% endif %}
-    <div class="home-feed-foot"><span>FIELD NOTES / UPDATED AS I LEARN</span><a href="{{ '/archive/' | relative_url }}">探索全部内容 →</a></div>
-  </section>
-
-  <aside class="home-sidebar">
-    <section class="home-side-panel home-project-panel">
-      <div class="home-side-heading"><p class="eyebrow">02 / IN PROGRESS</p><a href="{{ '/projects/' | relative_url }}">更多 ↗</a></div>
-      <h2>正在折腾</h2>
-      <a class="home-mini-project" href="{{ '/projects/' | relative_url }}#personal-site"><span class="mini-project-icon">⌘</span><span><b>个人网站</b><small>DESIGN / FRONTEND</small></span><i>↗</i></a>
-      <a class="home-mini-project" href="{{ '/projects/' | relative_url }}#comment-system"><span class="mini-project-icon">◉</span><span><b>评论系统</b><small>WORKERS / D1</small></span><i>↗</i></a>
-      <p class="home-side-note">把想法拆成小步骤，一点点做出来。</p>
     </section>
+  </div>
 
-    <section class="home-side-panel home-tools-panel">
-      <div class="home-side-heading"><p class="eyebrow">03 / QUICK TOOLS</p><a href="{{ '/tools/' | relative_url }}">全部工具 ↗</a></div>
-      <h2>顺手用一下</h2>
-      <div class="home-tool-links">
-        <a href="{{ '/tools/json-format/' | relative_url }}">JSON 格式化 <span>{ }</span></a>
-        <a href="{{ '/tools/text-stats/' | relative_url }}">文本统计 <span>Aa</span></a>
-        <a href="{{ '/tools/base64/' | relative_url }}">Base64 编解码 <span>B64</span></a>
-        <a href="{{ '/tools/timestamp/' | relative_url }}">时间戳转换 <span>◷</span></a>
+  <aside class="home-side-column">
+    <section class="home-recent-panel mimic-outer">
+      <div class="mimic-section-heading"><div><p class="mimic-kicker">FRESH NOTES</p><h2>最近更新</h2></div><a href="{{ '/archive/' | relative_url }}" class="mimic-icon-button" aria-label="全部文章">↗</a></div>
+      <div class="recent-post-list">
+        {% for post in site.posts limit:5 %}
+        <a class="recent-post-item" href="{{ post.url | relative_url }}">
+          <time datetime="{{ post.date | date_to_xmlschema }}"><b>{{ post.date | date: "%d" }}</b><span>{{ post.date | date: "%Y.%m" }}</span></time>
+          <span class="recent-post-copy"><strong>{{ post.title | escape }}</strong><small>{% if post.categories.first %}{{ post.categories.first }}{% else %}随手记录{% endif %}</small></span>
+          <i>↗</i>
+        </a>
+        {% endfor %}
+        {% if site.posts.size == 0 %}<p class="recent-empty">第一篇记录正在路上。</p>{% endif %}
       </div>
-      <p class="home-side-note">无需注册，尽可能在浏览器本地完成处理。</p>
+      <a class="mimic-full-link" href="{{ '/archive/' | relative_url }}">浏览全部文章 <span>→</span></a>
     </section>
-  </aside>
-</div>
-
-<section class="home-explore">
-  <div class="home-section-head">
-    <div><p class="eyebrow">04 / EXPLORE BY TOPIC</p><h2>沿着兴趣逛逛<span>.</span></h2></div>
-    <a href="{{ '/archive/' | relative_url }}">内容中心 <b>↗</b></a>
-  </div>
-  <div class="home-topic-grid">
-    {% for category in site.data.categories %}
-    <a class="home-topic" href="{{ '/archive/' | relative_url }}#topic-{{ category.slug }}">
-      <span>{{ forloop.index | prepend: '0' | slice: -2, 2 }} / {{ category.en }}</span>
-      <b>{{ category.name }}</b>
-      <small>{{ category.description | truncate: 46 }}</small>
-      <i>↗</i>
+    <section class="home-tools-panel mimic-outer">
+      <div class="mimic-section-heading"><div><p class="mimic-kicker">SMALL UTILITIES</p><h2>常用工具</h2></div><a href="{{ '/tools/' | relative_url }}" class="mimic-icon-button" aria-label="全部工具">⌘</a></div>
+      <div class="home-tool-list">
+        <a href="{{ '/tools/json-format/' | relative_url }}"><span class="tool-glyph">{ }</span><span>JSON 格式化</span><b>↗</b></a>
+        <a href="{{ '/tools/text-stats/' | relative_url }}"><span class="tool-glyph">Aa</span><span>文本统计</span><b>↗</b></a>
+        <a href="{{ '/tools/base64/' | relative_url }}"><span class="tool-glyph">B64</span><span>Base64 编解码</span><b>↗</b></a>
+        <a href="{{ '/tools/timestamp/' | relative_url }}"><span class="tool-glyph">◷</span><span>时间戳转换</span><b>↗</b></a>
+      </div>
+    </section>
+    <a class="home-play-card mimic-outer" href="{{ '/playground/' | relative_url }}">
+      <span class="play-orbit">✳</span><span class="mimic-kicker">TAKE A BREAK</span><strong>去互动实验室<br>玩点不一样的。</strong><span class="play-card-arrow">进入实验室 ↗</span>
     </a>
-    {% endfor %}
-  </div>
+  </aside>
 </section>
 
-<section class="home-play-strip">
-  <div><p class="eyebrow">05 / TAKE A BREAK</p><h2>不只是阅读，<em>也可以动手玩。</em></h2><p>来试试反应力、记忆挑战，或者生成一组新的颜色灵感。</p></div>
-  <a href="{{ '/playground/' | relative_url }}">进入互动实验室 <span>↗</span></a>
-</section>
-
-<section class="home-bottom">
-  <div><p class="eyebrow">A SMALL CORNER OF THE INTERNET</p><h2>保持好奇。<br><span>继续创造。</span></h2></div>
-  <a href="{{ '/about/' | relative_url }}" aria-label="了解更多">↗</a>
+<section class="home-bottom-note">
+  <span class="mimic-kicker">KEEP CURIOUS · KEEP MAKING</span>
+  <p>保持好奇，<strong>继续创造。</strong></p>
 </section>

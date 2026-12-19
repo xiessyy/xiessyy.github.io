@@ -44,12 +44,11 @@ button, input { font: inherit; }
 .site-header { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(14px); }
 .header-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .brand { display: inline-flex; align-items: center; gap: 12px; min-width: max-content; }
-.brand-symbol { display: block; flex: 0 0 42px; width: 42px; height: 42px; overflow: visible; transition: transform .24s cubic-bezier(.2,.8,.2,1); }
-.brand-symbol-bg { fill: var(--accent); }
-.brand-symbol-cut { fill: #101318; }
-.brand-symbol-core { fill: #101318; }
-.brand-symbol-flash { fill: #ff765e; }
-.brand:hover .brand-symbol { transform: rotate(-7deg) scale(1.06); }
+.brand-symbol { display: block; flex: 0 0 42px; width: 42px; height: 42px; overflow: visible; transition: transform .22s ease; }
+.brand-symbol-bg { fill: #171a19; }
+.brand-symbol-ribbon { fill: #efeee4; fill-rule: evenodd; }
+.brand-symbol-accent { fill: #d2ff4c; }
+.brand:hover .brand-symbol { transform: translateY(-2px) rotate(-3deg); }
 .brand-wordmark { display: flex; flex-direction: column; gap: 5px; }
 .brand-wordmark strong { color: var(--ink); font: 800 13px/1 var(--mono); letter-spacing: .16em; }
 .brand-wordmark small { color: var(--faint); font: 8px/1 var(--mono); letter-spacing: .13em; }

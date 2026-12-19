@@ -1948,3 +1948,93 @@ body.mimic-site{
 :root[data-theme="dark"] .mimic-site .reaction-stage[data-state="go"]{background:#174b35!important;color:#b9f2ce!important;box-shadow:inset 5px 5px 12px rgba(0,0,0,.28),inset -4px -4px 12px rgba(255,255,255,.05)!important}
 :root[data-theme="dark"] .mimic-site .reaction-stage[data-state="early"]{background:#552d35!important;color:#ffd1d1!important;box-shadow:inset 5px 5px 12px rgba(0,0,0,.25),inset -4px -4px 12px rgba(255,255,255,.04)!important}
 :root[data-theme="dark"] .mimic-site .reaction-stage[data-state="result"]{background:linear-gradient(135deg,#283d52,#39304f)!important;color:#e4e9ff!important}
+
+
+/* Refined selection palette: peach -> lilac -> glacier blue, mint as a quiet finish. */
+:root{
+  --accent:#9278b8;
+  --accent-dim:#8066a7;
+  --gradient-pastel:linear-gradient(110deg,#f2b8cc 0%,#d5c2e8 42%,#afcdf4 78%,#b8e7d7 100%);
+  --gradient-action:linear-gradient(110deg,#edb4cb 0%,#d2bfe9 43%,#a9c9f1 84%,#b6dfd2 100%);
+}
+:root[data-theme="dark"]{
+  --accent:#c8b3e8;
+  --accent-dim:#d5c3f0;
+  --gradient-pastel:linear-gradient(110deg,#80536c 0%,#695b88 43%,#506d98 84%,#477b70 100%);
+  --gradient-action:linear-gradient(110deg,#a86f8c 0%,#8976b0 43%,#6d91c2 84%,#649b89 100%);
+}
+/* Default controls stay translucent and quiet; color is reserved for selection/focus. */
+.mimic-site .filter-chip,
+.mimic-site .tools-tab,
+.mimic-site .article-first-library .article-category-chip,
+.mimic-site .article-first-library .article-category-reset,
+.mimic-site .tools-keywords button{
+  background:rgba(255,255,255,.48);
+  border:1px solid rgba(255,255,255,.72);
+  box-shadow:3px 4px 11px rgba(150,157,184,.10),-3px -3px 10px rgba(255,255,255,.72);
+  color:var(--muted);
+  transition:background .2s,border-color .2s,color .2s,box-shadow .2s,transform .2s;
+}
+.mimic-site .filter-chip[aria-pressed="true"],
+.mimic-site .tools-tab[aria-pressed="true"],
+.mimic-site .article-first-library .article-category-chip[aria-pressed="true"],
+.mimic-site .tools-filters .filter-chip[aria-pressed="true"],
+.mimic-site .tools-tabs .tools-tab[aria-pressed="true"]{
+  background:var(--gradient-action);
+  border-color:rgba(255,255,255,.72);
+  color:#51445f;
+  box-shadow:0 4px 13px rgba(150,137,181,.18),inset 0 1px 1px rgba(255,255,255,.55);
+}
+.mimic-site input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):focus,
+.mimic-site textarea:focus,
+.mimic-site select:focus{
+  outline:none;
+  border-color:rgba(169,145,207,.52)!important;
+  box-shadow:0 0 0 3px rgba(193,174,224,.18),inset 2px 3px 8px rgba(151,163,190,.10)!important;
+}
+.mimic-site .site-brand-mark,
+.mimic-site .profile-avatar{background:var(--gradient-pastel)}
+.mimic-site .profile-copy h1 strong,
+.mimic-site .site-footer .footer-brand span{
+  background:var(--gradient-pastel);
+  background-clip:text;
+  -webkit-background-clip:text;
+}
+.mimic-site .mimic-primary,
+.mimic-site .search-box button,
+.mimic-site .tool-detail-card .button-primary{
+  background:var(--gradient-action);
+  color:#55485f;
+  border:1px solid rgba(255,255,255,.78);
+  box-shadow:0 5px 14px rgba(142,151,187,.14),inset 0 1px 2px rgba(255,255,255,.62);
+}
+:root[data-theme="dark"] .mimic-site .filter-chip,
+:root[data-theme="dark"] .mimic-site .tools-tab,
+:root[data-theme="dark"] .mimic-site .article-first-library .article-category-chip,
+:root[data-theme="dark"] .mimic-site .article-first-library .article-category-reset,
+:root[data-theme="dark"] .mimic-site .tools-keywords button{
+  background:rgba(43,49,66,.72);
+  border-color:rgba(205,215,240,.12);
+  color:#c4cce0;
+  box-shadow:3px 4px 11px rgba(8,12,22,.22),-3px -3px 10px rgba(80,91,119,.08);
+}
+:root[data-theme="dark"] .mimic-site .filter-chip[aria-pressed="true"],
+:root[data-theme="dark"] .mimic-site .tools-tab[aria-pressed="true"],
+:root[data-theme="dark"] .mimic-site .article-first-library .article-category-chip[aria-pressed="true"],
+:root[data-theme="dark"] .mimic-site .tools-filters .filter-chip[aria-pressed="true"],
+:root[data-theme="dark"] .mimic-site .tools-tabs .tools-tab[aria-pressed="true"]{
+  background:var(--gradient-action);
+  color:#fff;
+  border-color:rgba(255,255,255,.12);
+}
+:root[data-theme="dark"] .mimic-site input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):focus,
+:root[data-theme="dark"] .mimic-site textarea:focus,
+:root[data-theme="dark"] .mimic-site select:focus{
+  border-color:rgba(190,169,230,.58)!important;
+  box-shadow:0 0 0 3px rgba(159,133,205,.18),inset 2px 3px 8px rgba(0,0,0,.16)!important;
+}
+:root[data-theme="dark"] .mimic-site .mimic-primary,
+:root[data-theme="dark"] .mimic-site .search-box button,
+:root[data-theme="dark"] .mimic-site .tool-detail-card .button-primary{
+  color:#fff;
+}

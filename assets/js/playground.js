@@ -12,7 +12,8 @@
     let state = "idle";
     let startedAt = 0;
     let timer = 0;
-    let best = Number(localStorage.getItem("xiessyy-reflex-best")) || 0;
+    let best = 0;
+    try { best = Number(localStorage.getItem("xiessyy-reflex-best")) || 0; } catch {}
     const showBest = () => { bestLabel.textContent = best ? best + " ms" : "—"; };
     showBest();
 
@@ -46,7 +47,7 @@
         result.textContent = ms + " ms";
         if (!best || ms < best) {
           best = ms;
-          localStorage.setItem("xiessyy-reflex-best", String(best));
+          try { localStorage.setItem("xiessyy-reflex-best", String(best)); } catch {}
           showBest();
           hint.textContent = "新纪录！你今天状态不错。";
         }
@@ -54,7 +55,7 @@
     });
     $("#reaction-reset")?.addEventListener("click", () => {
       best = 0;
-      localStorage.removeItem("xiessyy-reflex-best");
+      try { localStorage.removeItem("xiessyy-reflex-best"); } catch {}
       showBest();
       notify("反应力记录已重置。");
     });

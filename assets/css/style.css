@@ -1923,3 +1923,28 @@ body.mimic-site{
  .mimic-site .article-first-library .article-entry-main{grid-column:1}
  .mimic-site .article-first-library .article-entry-arrow{grid-column:2;grid-row:2}
 }
+
+
+/* Reflex test states: JS uses "go" for the green reaction window. */
+.mimic-site .reaction-stage[data-state="idle"]{
+  background:var(--bg);color:var(--ink);
+}
+.mimic-site .reaction-stage[data-state="waiting"]{
+  background:#fff0c7!important;color:#795315!important;
+  box-shadow:inset 5px 5px 12px rgba(190,151,75,.18),inset -5px -5px 12px rgba(255,255,255,.8)!important;
+}
+.mimic-site .reaction-stage[data-state="go"]{
+  background:#b9f2ce!important;color:#145b37!important;
+  box-shadow:inset 5px 5px 12px rgba(64,150,99,.2),inset -5px -5px 12px rgba(255,255,255,.86)!important;
+}
+.mimic-site .reaction-stage[data-state="early"]{
+  background:#f8dada!important;color:#963d3d!important;
+  box-shadow:inset 5px 5px 12px rgba(170,83,83,.18),inset -5px -5px 12px rgba(255,255,255,.82)!important;
+}
+.mimic-site .reaction-stage[data-state="result"]{
+  background:linear-gradient(135deg,#e5f3ff,#f1eaff)!important;color:#343c5a!important;
+}
+:root[data-theme="dark"] .mimic-site .reaction-stage[data-state="waiting"]{background:#59451f!important;color:#ffe4a4!important;box-shadow:inset 5px 5px 12px rgba(0,0,0,.25),inset -4px -4px 12px rgba(255,255,255,.04)!important}
+:root[data-theme="dark"] .mimic-site .reaction-stage[data-state="go"]{background:#174b35!important;color:#b9f2ce!important;box-shadow:inset 5px 5px 12px rgba(0,0,0,.28),inset -4px -4px 12px rgba(255,255,255,.05)!important}
+:root[data-theme="dark"] .mimic-site .reaction-stage[data-state="early"]{background:#552d35!important;color:#ffd1d1!important;box-shadow:inset 5px 5px 12px rgba(0,0,0,.25),inset -4px -4px 12px rgba(255,255,255,.04)!important}
+:root[data-theme="dark"] .mimic-site .reaction-stage[data-state="result"]{background:linear-gradient(135deg,#283d52,#39304f)!important;color:#e4e9ff!important}

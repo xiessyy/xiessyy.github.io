@@ -681,3 +681,9 @@ button, input { font: inherit; }
   .nav-category-menu { font-size:11px; }
   .nav-category-panel { right:-95px; grid-template-columns:repeat(2,minmax(125px,1fr)); }
 }
+
+
+.library-subtopic-groups { display:flex; flex:1 1 100%; flex-wrap:wrap; gap:8px; align-items:center; }
+.library-subtopic-group { display:flex; flex-wrap:wrap; align-items:center; gap:7px; width:100%; padding:12px; border:1px solid var(--line); background:var(--bg-soft); }
+.library-subtopic-group[hidden] { display:none; }
+.subtopic-label { margin-right:5px; color:var(--faint); font:9px var(--mono); letter-spacing:.1em; }

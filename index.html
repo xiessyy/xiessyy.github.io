@@ -46,7 +46,7 @@ description: XIESSYY 的个人数字空间。记录技术、分享工具、展�
           <div class="home-article-copy">
             <div class="home-article-meta">{% if post.categories.first %}<span>{{ post.categories.first }}</span>{% endif %}<span>{{ post.content | number_of_words }} WORDS</span></div>
             <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
-            {% if post.description %}<p>{{ post.description | escape | truncate: 100 }}{% elsif post.excerpt %}<p>{{ post.excerpt | strip_html | normalize_whitespace | truncate: 100 }}{% endif %}</p>
+            {% if post.description %}<p>{{ post.description | escape | truncate: 100 }}</p>{% elsif post.excerpt %}<p>{{ post.excerpt | strip_html | normalize_whitespace | truncate: 100 }}</p>{% endif %}
           </div>
           <a class="home-row-arrow" href="{{ post.url | relative_url }}" aria-label="阅读{{ post.title | escape }}">↗</a>
         </article>

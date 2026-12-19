@@ -43,8 +43,8 @@
   "mainEntityOfPage": { "@type": "WebPage", "@id": {{ canonical_url | jsonify }} }{% endif %}
 }
 </script>
-<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}">
-<script src="{{ '/assets/js/playful.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
+<script src="{{ '/assets/js/playful.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">跳到正文</a>
